@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   Activity,
   ArrowRight,
   CheckCircle2,
-  Cpu,
   GitBranch,
   GitPullRequest,
   Lock,
@@ -21,7 +22,10 @@ import {
   PIPELINE_STAGES,
   SAMPLE_DIFF_LINES,
 } from '../data/benchmarkData';
-import { OrbitalCanvas } from './OrbitalCanvas';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const ContinuumCoreScene = lazy(() => import('./ContinuumCoreScene'));
 
 interface ShowcaseLandingProps {
   onOpenConsole: () => void;
@@ -32,6 +36,7 @@ export const ShowcaseLanding: React.FC<ShowcaseLandingProps> = ({
   onOpenConsole,
   apiOnline,
 }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
   const [activeChainId, setActiveChainId] = useState(DAG_CHAINS[0].id);
   const activeChain =
     DAG_CHAINS.find((c) => c.id === activeChainId) ?? DAG_CHAINS[0];
@@ -42,6 +47,50 @@ export const ShowcaseLanding: React.FC<ShowcaseLandingProps> = ({
   const selectedNode =
     activeChain.nodes.find((n) => n.id === selectedNodeId) ?? activeChain.nodes[0];
 
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const ctx = gsap.context(() => {
+        gsap.from('.rc-hero-stagger', {
+          y: 28,
+          opacity: 0,
+          duration: 0.9,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        });
+
+        gsap.from('.rc-3d-frame', {
+          scale: 0.92,
+          opacity: 0,
+          duration: 1.15,
+          ease: 'power3.out',
+          delay: 0.15,
+          clearProps: 'transform',
+        });
+
+        gsap.utils.toArray<HTMLElement>('.rc-reveal').forEach((el) => {
+          gsap.from(el, {
+            y: 34,
+            opacity: 0,
+            duration: 0.85,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 86%',
+              once: true,
+            },
+          });
+        });
+      }, containerRef);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, []);
+
   const handleSelectChain = (chainId: string) => {
     setActiveChainId(chainId);
     const next = DAG_CHAINS.find((c) => c.id === chainId) ?? DAG_CHAINS[0];
@@ -49,109 +98,111 @@ export const ShowcaseLanding: React.FC<ShowcaseLandingProps> = ({
   };
 
   return (
-    <div className="rc-showcase">
-      {/* HERO */}
+    <div ref={containerRef} className="rc-showcase">
+      {/* APPLE-STYLE 3D HERO */}
       <section className="rc-hero">
-        <OrbitalCanvas />
         <div className="rc-hero-glow" aria-hidden="true" />
+        <div className="rc-hero-glow-left" aria-hidden="true" />
 
         <div className="rc-hero-inner">
           <div className="rc-hero-copy">
-            <div className="rc-status-line">
+            <div className="rc-status-line rc-hero-stagger">
               <span className="rc-pulse-dot" />
-              <span>Milestones 1–6 Complete · Zero-Regression Verified</span>
+              <span>Milestones 1–6 Complete · Fail-Closed Verified</span>
             </div>
 
-            <h1 className="rc-hero-title">
-              Long-horizon software maintenance with cryptographic control.
+            <h1 className="rc-hero-title rc-hero-stagger">
+              Software maintenance, choreographed.
             </h1>
 
-            <p className="rc-hero-subtitle">
-              RepoContinuum indexes Python repositories with zero host execution,
-              plans dependent task chains as cycle-free DAGs, enforces immutable
-              acceptance obligations, and verifies every patch inside a fail-closed
-              sandbox before a human signs off.
+            <p className="rc-hero-subtitle rc-hero-stagger">
+              RepoContinuum indexes Python codebases with zero host execution,
+              plans dependent changes as cycle-free DAGs, enforces immutable
+              acceptance obligations, and verifies every patch inside a locked
+              sandbox before you approve it.
             </p>
 
-            <div className="rc-hero-actions">
+            <div className="rc-hero-actions rc-hero-stagger">
               <button
                 type="button"
                 className="rc-btn rc-btn-primary"
                 onClick={onOpenConsole}
               >
                 <Terminal size={16} />
-                {apiOnline ? 'Open Live Console' : 'Explore Local Console'}
+                {apiOnline ? 'Open Live Console' : 'Open Interactive Console'}
                 <ArrowRight size={16} />
               </button>
-              <a
-                href="#benchmarks"
-                className="rc-btn rc-btn-ghost"
-              >
+              <a href="#benchmarks" className="rc-btn rc-btn-ghost">
                 <Activity size={16} />
-                Inspect Benchmark Data
+                See Benchmark Results
               </a>
             </div>
 
-            <div className="rc-hero-kpis">
+            <div className="rc-hero-kpis rc-hero-stagger">
               <div className="rc-kpi">
-                <div className="rc-kpi-value font-mono">100.0%</div>
-                <div className="rc-kpi-label">Chain completion (10/10)</div>
+                <div className="rc-kpi-value font-mono">100%</div>
+                <div className="rc-kpi-label">Chain completion</div>
               </div>
               <div className="rc-kpi">
                 <div className="rc-kpi-value rc-mint font-mono">0.0%</div>
-                <div className="rc-kpi-label">Obligation regressions</div>
+                <div className="rc-kpi-label">Regressions</div>
               </div>
               <div className="rc-kpi">
-                <div className="rc-kpi-value rc-ice font-mono">100.0%</div>
-                <div className="rc-kpi-label">Test selection recall</div>
+                <div className="rc-kpi-value rc-ice font-mono">100%</div>
+                <div className="rc-kpi-label">Test recall</div>
               </div>
               <div className="rc-kpi">
                 <div className="rc-kpi-value font-mono">$0.0102</div>
-                <div className="rc-kpi-label">Cost per successful task</div>
+                <div className="rc-kpi-label">Cost / task</div>
               </div>
             </div>
           </div>
 
-          {/* Pipeline Orb / Flow Card */}
-          <div className="rc-glass rc-pipeline-panel">
-            <div className="rc-panel-header">
-              <div className="rc-panel-title">
-                <Cpu size={15} className="rc-ice" />
-                <span>Execution Continuum</span>
+          {/* 3D Glass Core Stage */}
+          <div className="rc-3d-frame">
+            <div className="rc-glass rc-3d-shell">
+              <Suspense
+                fallback={
+                  <div className="rc-3d-loading">
+                    <span className="rc-pulse-dot" />
+                    <span>Initializing 3D Continuum Core…</span>
+                  </div>
+                }
+              >
+                <ContinuumCoreScene />
+              </Suspense>
+
+              <div className="rc-3d-hud font-mono">
+                <span>
+                  <Lock size={12} /> SHA-256 bound
+                </span>
+                <span>
+                  <Shield size={12} /> --network none
+                </span>
+                <span>
+                  <GitPullRequest size={12} /> Zero auto-merge
+                </span>
               </div>
-              <span className="rc-chip rc-chip-mint font-mono">FAIL-CLOSED</span>
-            </div>
-
-            <div className="rc-pipeline-grid">
-              {PIPELINE_STAGES.map((stage, idx) => (
-                <div key={stage.step} className="rc-stage">
-                  <div className="rc-stage-index font-mono">{stage.step}</div>
-                  <div className="rc-stage-name">{stage.name}</div>
-                  <div className="rc-stage-meta font-mono">{stage.meta}</div>
-                  {idx < PIPELINE_STAGES.length - 1 && (
-                    <span className="rc-stage-connector" aria-hidden="true" />
-                  )}
-                </div>
-              ))}
-            </div>
-
-            <div className="rc-panel-footer font-mono">
-              <span>
-                <Lock size={13} /> SHA-256 patch binding
-              </span>
-              <span>
-                <Shield size={13} /> --network none
-              </span>
-              <span>
-                <GitPullRequest size={13} /> Zero auto-merge
-              </span>
             </div>
           </div>
         </div>
       </section>
 
+      {/* SIX-STAGE CONTINUUM STRIP */}
+      <section className="rc-section rc-reveal">
+        <div className="rc-glass rc-pipeline-strip">
+          {PIPELINE_STAGES.map((stage) => (
+            <div key={stage.step} className="rc-stage">
+              <div className="rc-stage-index font-mono">{stage.step}</div>
+              <div className="rc-stage-name">{stage.name}</div>
+              <div className="rc-stage-meta font-mono">{stage.meta}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* INTERACTIVE DAG & OBLIGATION EXPLORER */}
-      <section id="dag" className="rc-section">
+      <section id="dag" className="rc-section rc-reveal">
         <div className="rc-section-head">
           <div>
             <h2 className="rc-section-title">Task Chains & Obligation Ledger</h2>
@@ -218,7 +269,15 @@ export const ShowcaseLanding: React.FC<ShowcaseLandingProps> = ({
           <aside className="rc-glass rc-inspector">
             <div className="rc-panel-header">
               <span className="font-mono rc-ice">{selectedNode.label}</span>
-              <span className={`rc-chip rc-chip-${selectedNode.status === 'verified' ? 'mint' : selectedNode.status === 'repaired' ? 'indigo' : 'ice'} font-mono`}>
+              <span
+                className={`rc-chip rc-chip-${
+                  selectedNode.status === 'verified'
+                    ? 'mint'
+                    : selectedNode.status === 'repaired'
+                    ? 'indigo'
+                    : 'ice'
+                } font-mono`}
+              >
                 {selectedNode.status}
               </span>
             </div>
@@ -252,7 +311,7 @@ export const ShowcaseLanding: React.FC<ShowcaseLandingProps> = ({
       </section>
 
       {/* BENCHMARK ARENA */}
-      <section id="benchmarks" className="rc-section">
+      <section id="benchmarks" className="rc-section rc-reveal">
         <div className="rc-section-head">
           <div>
             <h2 className="rc-section-title">Ablation Benchmark Arena</h2>
@@ -264,7 +323,7 @@ export const ShowcaseLanding: React.FC<ShowcaseLandingProps> = ({
           </div>
           <div className="rc-segmented">
             {[
-              { id: 'all', label: 'All baselines' },
+              { id: 'all', label: 'All' },
               { id: 'a', label: 'A: Isolated' },
               { id: 'b', label: 'B: DAG Only' },
               { id: 'c', label: 'C: Full' },
@@ -368,7 +427,7 @@ export const ShowcaseLanding: React.FC<ShowcaseLandingProps> = ({
       </section>
 
       {/* CRYPTOGRAPHIC DIFF GATE */}
-      <section className="rc-section">
+      <section className="rc-section rc-reveal">
         <div className="rc-section-head">
           <div>
             <h2 className="rc-section-title">Cryptographic Verification & PR Gate</h2>
@@ -429,29 +488,27 @@ export const ShowcaseLanding: React.FC<ShowcaseLandingProps> = ({
                 </>
               )}
             </div>
-            <div className="rc-gate-actions">
-              <button
-                type="button"
-                className={`rc-btn ${gateApproved ? 'rc-btn-ghost' : 'rc-btn-primary'}`}
-                onClick={() => setGateApproved((prev) => !prev)}
-              >
-                {gateApproved ? (
-                  <>
-                    <RefreshCw size={15} /> Reset Gate
-                  </>
-                ) : (
-                  <>
-                    <Play size={15} /> Simulate Approval
-                  </>
-                )}
-              </button>
-            </div>
+            <button
+              type="button"
+              className={`rc-btn ${gateApproved ? 'rc-btn-ghost' : 'rc-btn-primary'}`}
+              onClick={() => setGateApproved((prev) => !prev)}
+            >
+              {gateApproved ? (
+                <>
+                  <RefreshCw size={15} /> Reset Gate
+                </>
+              ) : (
+                <>
+                  <Play size={15} /> Simulate Approval
+                </>
+              )}
+            </button>
           </div>
         </div>
       </section>
 
       {/* MILESTONE BENTO */}
-      <section className="rc-section">
+      <section className="rc-section rc-reveal">
         <div className="rc-section-head">
           <div>
             <h2 className="rc-section-title">Six-Milestone Architecture</h2>
@@ -477,16 +534,17 @@ export const ShowcaseLanding: React.FC<ShowcaseLandingProps> = ({
       </section>
 
       {/* CTA */}
-      <section className="rc-cta">
+      <section className="rc-cta rc-reveal">
         <div className="rc-glass rc-cta-card">
           <div>
             <div className="rc-cta-kicker">
-              <Zap size={15} className="rc-ice" /> Ready to inspect live state?
+              <Zap size={15} className="rc-ice" /> Explore all 9 console views
             </div>
-            <h2 className="rc-cta-title">Launch the RepoContinuum Console</h2>
+            <h2 className="rc-cta-title">Launch the Interactive Console</h2>
             <p className="rc-cta-desc">
-              Run <code className="font-mono">repocontinuum dashboard run</code> locally
-              to stream real AST indexes, task chains, agent telemetry, and verification evidence.
+              Browse live preview state right here, or run{' '}
+              <code className="font-mono">repocontinuum dashboard run</code> locally to
+              connect directly to your repository.
             </p>
           </div>
           <button

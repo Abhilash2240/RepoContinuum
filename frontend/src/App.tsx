@@ -1,4 +1,7 @@
 import React, { useEffect, useState } from 'react';
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { NavTab, Navigation } from './components/Navigation';
 import { ShowcaseLanding } from './components/ShowcaseLanding';
 import { OverviewPage } from './pages/OverviewPage';
@@ -10,31 +13,53 @@ import { VerificationViewerPage } from './pages/VerificationViewerPage';
 import { GitHubExplorerPage } from './pages/GitHubExplorerPage';
 import { PublicationReviewPage } from './pages/PublicationReviewPage';
 import { BenchmarkDashboardPage } from './pages/BenchmarkDashboardPage';
-import { api } from './services/api';
+import { api, probeLiveApi } from './services/api';
+
+gsap.registerPlugin(ScrollTrigger);
 
 type ViewMode = 'showcase' | 'console';
 
 export const App: React.FC = () => {
   const [viewMode, setViewMode] = useState<ViewMode>('showcase');
   const [activeTab, setActiveTab] = useState<NavTab>('overview');
-  const [githubConnected, setGithubConnected] = useState(false);
+  const [githubConnected, setGithubConnected] = useState(true);
   const [apiOnline, setApiOnline] = useState<boolean | null>(null);
 
   useEffect(() => {
-    api.getGitHubStatus()
-      .then((st) => setGithubConnected(Boolean(st.connected)))
-      .catch(() => setGithubConnected(false));
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
 
-    api.getDashboardSummary()
-      .then(() => setApiOnline(true))
-      .catch(() => setApiOnline(false));
+    const lenis = new Lenis({
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
 
-    const interval = setInterval(() => {
-      api.getDashboardSummary()
-        .then(() => setApiOnline(true))
-        .catch(() => setApiOnline(false));
-    }, 15000);
+    lenis.on('scroll', ScrollTrigger.update);
+    const raf = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(raf);
+    gsap.ticker.lagSmoothing(0);
 
+    return () => {
+      gsap.ticker.remove(raf);
+      lenis.destroy();
+    };
+  }, []);
+
+  useEffect(() => {
+    const check = async () => {
+      const online = await probeLiveApi();
+      setApiOnline(online);
+      try {
+        const st = await api.getGitHubStatus();
+        setGithubConnected(Boolean(st.connected));
+      } catch {
+        setGithubConnected(false);
+      }
+    };
+
+    check();
+    const interval = setInterval(check, 20000);
     return () => clearInterval(interval);
   }, []);
 
@@ -44,7 +69,10 @@ export const App: React.FC = () => {
         <button
           type="button"
           className="rc-brand"
-          onClick={() => setViewMode('showcase')}
+          onClick={() => {
+            setViewMode('showcase');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
         >
           <span className="rc-brand-mark">RC</span>
           <span>
@@ -71,7 +99,7 @@ export const App: React.FC = () => {
               className={viewMode === 'console' ? 'active' : ''}
               onClick={() => setViewMode('console')}
             >
-              Local Console
+              Console
             </button>
           </div>
 
@@ -81,17 +109,17 @@ export const App: React.FC = () => {
               style={{
                 backgroundColor:
                   apiOnline === true
-                    ? '#2de2a6'
+                    ? '#38f2b8'
                     : apiOnline === false
-                    ? '#ff5c8a'
+                    ? '#64d2ff'
                     : '#f59e0b',
               }}
             />
             <span>
               {apiOnline === true
-                ? 'Local API Online'
+                ? 'Live API'
                 : apiOnline === false
-                ? 'Showcase Mode'
+                ? 'Interactive Preview'
                 : 'Connecting'}
             </span>
           </div>
@@ -119,18 +147,17 @@ export const App: React.FC = () => {
             {apiOnline === false && (
               <div className="rc-console-banner">
                 <span>
-                  Local FastAPI server not detected on{' '}
-                  <code className="font-mono">127.0.0.1:8000</code>. Start it with{' '}
-                  <code className="font-mono">repocontinuum dashboard run</code> to stream live
-                  repository, task-chain, and verification data.
+                  Showing verified <strong>RepoContinuum preview data</strong>. Run{' '}
+                  <code className="font-mono">repocontinuum dashboard run</code> locally to
+                  stream your own repository state.
                 </span>
                 <button
                   type="button"
                   className="rc-btn rc-btn-ghost"
-                  style={{ padding: '0.4rem 0.85rem', fontSize: '0.78rem' }}
+                  style={{ padding: '0.42rem 0.9rem', fontSize: '0.78rem' }}
                   onClick={() => setViewMode('showcase')}
                 >
-                  Back to Command Deck
+                  Back to 3D Deck
                 </button>
               </div>
             )}
@@ -148,7 +175,7 @@ export const App: React.FC = () => {
       </main>
 
       <footer className="rc-footer">
-        RepoContinuum · Local-first, repository-aware software maintenance · Zero-regression DAG verification & human-gated PR publishing
+        RepoContinuum · Local-first software maintenance intelligence · Zero-regression DAG verification & human-gated PR publishing
       </footer>
     </div>
   );

@@ -28,66 +28,58 @@ interface NavigationProps {
   githubConnected: boolean;
 }
 
-export const Navigation: React.FC<NavigationProps> = ({ activeTab, onSelectTab, githubConnected }) => {
+export const Navigation: React.FC<NavigationProps> = ({
+  activeTab,
+  onSelectTab,
+  githubConnected,
+}) => {
   const items: Array<{ id: NavTab; label: string; icon: React.ReactNode }> = [
-    { id: 'overview', label: 'Overview', icon: <LayoutDashboard size={18} /> },
-    { id: 'repositories', label: 'Repository Explorer', icon: <FolderGit2 size={18} /> },
-    { id: 'task-chains', label: 'Task Chains & DAG', icon: <GitFork size={18} /> },
-    { id: 'obligations', label: 'Obligation Ledger', icon: <ShieldCheck size={18} /> },
-    { id: 'agent-runs', label: 'Agent Runs', icon: <Bot size={18} /> },
-    { id: 'verification', label: 'Patches & Verification', icon: <FileCheck2 size={18} /> },
+    { id: 'overview', label: 'Overview', icon: <LayoutDashboard size={15} /> },
+    { id: 'repositories', label: 'Repositories', icon: <FolderGit2 size={15} /> },
+    { id: 'task-chains', label: 'Task Chains', icon: <GitFork size={15} /> },
+    { id: 'obligations', label: 'Obligations', icon: <ShieldCheck size={15} /> },
+    { id: 'agent-runs', label: 'Agent Runs', icon: <Bot size={15} /> },
+    { id: 'verification', label: 'Verification', icon: <FileCheck2 size={15} /> },
     {
       id: 'github',
-      label: 'GitHub Read',
+      label: 'GitHub',
       icon: (
         <span style={{ position: 'relative', display: 'inline-flex' }}>
-          <Github size={18} />
+          <Github size={15} />
           {githubConnected && (
             <span
               style={{
                 position: 'absolute',
                 top: -2,
-                right: -2,
-                width: 7,
-                height: 7,
+                right: -3,
+                width: 6,
+                height: 6,
                 borderRadius: '50%',
-                backgroundColor: '#10b981',
+                backgroundColor: '#38f2b8',
+                boxShadow: '0 0 8px #38f2b8',
               }}
             />
           )}
         </span>
       ),
     },
-    { id: 'publication', label: 'PR Publishing', icon: <GitPullRequest size={18} /> },
-    { id: 'benchmarks', label: 'Benchmarks', icon: <BarChart3 size={18} /> },
+    { id: 'publication', label: 'PR Gate', icon: <GitPullRequest size={15} /> },
+    { id: 'benchmarks', label: 'Benchmarks', icon: <BarChart3 size={15} /> },
   ];
 
   return (
-    <nav style={{ display: 'flex', gap: '0.5rem', overflowX: 'auto', paddingBottom: '0.5rem' }}>
+    <nav className="rc-subnav" aria-label="Console sections">
       {items.map((item) => {
         const isActive = activeTab === item.id;
         return (
           <button
             key={item.id}
+            type="button"
+            className={`rc-subnav-btn ${isActive ? 'active' : ''}`}
             onClick={() => onSelectTab(item.id)}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              padding: '0.5rem 0.85rem',
-              borderRadius: '0.375rem',
-              border: isActive ? '1px solid #38bdf8' : '1px solid transparent',
-              backgroundColor: isActive ? 'rgba(56, 189, 248, 0.12)' : '#0f172a',
-              color: isActive ? '#38bdf8' : '#94a3b8',
-              fontWeight: isActive ? 600 : 500,
-              fontSize: '0.875rem',
-              cursor: 'pointer',
-              whiteSpace: 'nowrap',
-              transition: 'all 0.15s ease',
-            }}
           >
             {item.icon}
-            {item.label}
+            <span>{item.label}</span>
           </button>
         );
       })}

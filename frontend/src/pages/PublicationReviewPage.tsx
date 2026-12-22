@@ -104,7 +104,7 @@ export const PublicationReviewPage: React.FC = () => {
           <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700 }}>
             Approved Pull-Request Publishing
           </h2>
-          <p style={{ margin: '0.25rem 0 0', fontSize: '0.85rem', color: '#94a3b8' }}>
+          <p style={{ margin: '0.25rem 0 0', fontSize: '0.85rem', color: '#5B6472' }}>
             Human-gated GitHub publishing with cryptographic patch binding, least-privilege tokens, and zero auto-merge.
           </p>
         </div>
@@ -115,9 +115,9 @@ export const PublicationReviewPage: React.FC = () => {
             alignItems: 'center',
             gap: '0.4rem',
             padding: '0.5rem 0.85rem',
-            background: '#1e293b',
-            color: '#f8fafc',
-            border: '1px solid #334155',
+            background: '#F1F2F6',
+            color: '#111827',
+            border: '1px solid #E5E7EB',
             borderRadius: '0.375rem',
             cursor: 'pointer',
           }}
@@ -127,13 +127,13 @@ export const PublicationReviewPage: React.FC = () => {
       </div>
 
       {error && (
-        <div style={{ padding: '0.75rem 1rem', background: '#450a0a', border: '1px solid #991b1b', borderRadius: '0.5rem', color: '#fca5a5' }}>
+        <div style={{ padding: '0.75rem 1rem', background: '#F1F2F6', border: '1px solid #111827', borderRadius: '0.5rem', color: '#374151' }}>
           {error}
         </div>
       )}
 
       {actionMessage && (
-        <div style={{ padding: '0.75rem 1rem', background: '#064e3b', border: '1px solid #059669', borderRadius: '0.5rem', color: '#a7f3d0' }}>
+        <div style={{ padding: '0.75rem 1rem', background: '#EEF4FF', border: '1px solid #1D4ED8', borderRadius: '0.5rem', color: '#1D4ED8' }}>
           {actionMessage}
         </div>
       )}
@@ -142,14 +142,14 @@ export const PublicationReviewPage: React.FC = () => {
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1.5rem' }}>
         {/* Left Column: Approval Records List */}
         <div className="card" style={{ padding: 0 }}>
-          <div style={{ padding: '0.75rem 1rem', borderBottom: '1px solid #334155', fontWeight: 600, fontSize: '0.85rem', backgroundColor: '#0f172a' }}>
+          <div style={{ padding: '0.75rem 1rem', borderBottom: '1px solid #E5E7EB', fontWeight: 600, fontSize: '0.85rem', backgroundColor: '#FFFFFF' }}>
             Publication Requests ({approvals.length})
           </div>
 
           {loading ? (
-            <div style={{ padding: '2rem', textAlign: 'center', color: '#64748b' }}>Loading approvals...</div>
+            <div style={{ padding: '2rem', textAlign: 'center', color: '#6B7280' }}>Loading approvals...</div>
           ) : approvals.length === 0 ? (
-            <div style={{ padding: '2.5rem', textAlign: 'center', color: '#64748b' }}>
+            <div style={{ padding: '2.5rem', textAlign: 'center', color: '#6B7280' }}>
               <GitPullRequest size={32} style={{ margin: '0 auto 0.5rem', opacity: 0.5 }} />
               <p style={{ margin: 0 }}>No publication approvals found.</p>
               <p style={{ fontSize: '0.75rem', margin: '0.25rem 0 0' }}>Request approval via CLI or task verification view.</p>
@@ -169,21 +169,21 @@ export const PublicationReviewPage: React.FC = () => {
                     onClick={() => setSelectedApproval(app)}
                     style={{
                       padding: '0.85rem 1rem',
-                      borderBottom: '1px solid #334155',
+                      borderBottom: '1px solid #E5E7EB',
                       cursor: 'pointer',
-                      backgroundColor: isSelected ? '#1e293b' : 'transparent',
+                      backgroundColor: isSelected ? '#F1F2F6' : 'transparent',
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span className="font-mono" style={{ fontSize: '0.8rem', fontWeight: 700, color: '#38bdf8' }}>
+                      <span className="font-mono" style={{ fontSize: '0.8rem', fontWeight: 700, color: '#2563EB' }}>
                         {app.id}
                       </span>
                       <span className={`badge ${badgeClass}`}>{app.status}</span>
                     </div>
-                    <div style={{ fontSize: '0.8rem', fontWeight: 600, marginTop: '0.35rem', color: '#f8fafc' }}>
+                    <div style={{ fontSize: '0.8rem', fontWeight: 600, marginTop: '0.35rem', color: '#111827' }}>
                       Task: {app.task_id}
                     </div>
-                    <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '0.2rem' }}>
+                    <div style={{ fontSize: '0.75rem', color: '#6B7280', marginTop: '0.2rem' }}>
                       Repo: {app.repository_id} · Base: {app.target_base_branch}
                     </div>
                   </div>
@@ -198,12 +198,12 @@ export const PublicationReviewPage: React.FC = () => {
           {selectedApproval ? (
             <div>
               {/* Header */}
-              <div style={{ padding: '1rem', borderBottom: '1px solid #334155', backgroundColor: '#0f172a', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ padding: '1rem', borderBottom: '1px solid #E5E7EB', backgroundColor: '#FFFFFF', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#f8fafc' }}>
+                  <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#111827' }}>
                     Approval: {selectedApproval.id}
                   </h3>
-                  <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.2rem' }}>
+                  <div style={{ fontSize: '0.75rem', color: '#5B6472', marginTop: '0.2rem' }}>
                     Created at {new Date(selectedApproval.created_at).toLocaleString()}
                   </div>
                 </div>
@@ -213,47 +213,47 @@ export const PublicationReviewPage: React.FC = () => {
               {/* Binding Manifest Table */}
               <div style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.75rem' }}>
-                  <div style={{ background: '#090d16', padding: '0.65rem 0.85rem', borderRadius: '0.375rem', border: '1px solid #1e293b' }}>
-                    <div style={{ fontSize: '0.7rem', color: '#64748b' }}>Target Repository</div>
-                    <div className="font-mono" style={{ fontSize: '0.8rem', color: '#38bdf8', fontWeight: 600 }}>{selectedApproval.repository_id}</div>
+                  <div style={{ background: '#F1F2F6', padding: '0.65rem 0.85rem', borderRadius: '0.375rem', border: '1px solid #F1F2F6' }}>
+                    <div style={{ fontSize: '0.7rem', color: '#6B7280' }}>Target Repository</div>
+                    <div className="font-mono" style={{ fontSize: '0.8rem', color: '#2563EB', fontWeight: 600 }}>{selectedApproval.repository_id}</div>
                   </div>
-                  <div style={{ background: '#090d16', padding: '0.65rem 0.85rem', borderRadius: '0.375rem', border: '1px solid #1e293b' }}>
-                    <div style={{ fontSize: '0.7rem', color: '#64748b' }}>Target Base Branch</div>
-                    <div className="font-mono" style={{ fontSize: '0.8rem', color: '#f8fafc', fontWeight: 600 }}>{selectedApproval.target_base_branch}</div>
+                  <div style={{ background: '#F1F2F6', padding: '0.65rem 0.85rem', borderRadius: '0.375rem', border: '1px solid #F1F2F6' }}>
+                    <div style={{ fontSize: '0.7rem', color: '#6B7280' }}>Target Base Branch</div>
+                    <div className="font-mono" style={{ fontSize: '0.8rem', color: '#111827', fontWeight: 600 }}>{selectedApproval.target_base_branch}</div>
                   </div>
-                  <div style={{ background: '#090d16', padding: '0.65rem 0.85rem', borderRadius: '0.375rem', border: '1px solid #1e293b' }}>
-                    <div style={{ fontSize: '0.7rem', color: '#64748b' }}>Base Commit SHA</div>
-                    <div className="font-mono" style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{selectedApproval.base_commit_sha}</div>
+                  <div style={{ background: '#F1F2F6', padding: '0.65rem 0.85rem', borderRadius: '0.375rem', border: '1px solid #F1F2F6' }}>
+                    <div style={{ fontSize: '0.7rem', color: '#6B7280' }}>Base Commit SHA</div>
+                    <div className="font-mono" style={{ fontSize: '0.75rem', color: '#5B6472' }}>{selectedApproval.base_commit_sha}</div>
                   </div>
-                  <div style={{ background: '#090d16', padding: '0.65rem 0.85rem', borderRadius: '0.375rem', border: '1px solid #1e293b' }}>
-                    <div style={{ fontSize: '0.7rem', color: '#64748b' }}>Proposed Head Branch</div>
-                    <div className="font-mono" style={{ fontSize: '0.75rem', color: '#a855f7' }}>{selectedApproval.proposed_head_branch}</div>
+                  <div style={{ background: '#F1F2F6', padding: '0.65rem 0.85rem', borderRadius: '0.375rem', border: '1px solid #F1F2F6' }}>
+                    <div style={{ fontSize: '0.7rem', color: '#6B7280' }}>Proposed Head Branch</div>
+                    <div className="font-mono" style={{ fontSize: '0.75rem', color: '#2563EB' }}>{selectedApproval.proposed_head_branch}</div>
                   </div>
                 </div>
 
                 {/* Cryptographic SHA Binding */}
-                <div style={{ background: '#090d16', padding: '0.75rem', borderRadius: '0.375rem', border: '1px solid #1e293b' }}>
-                  <div style={{ fontSize: '0.75rem', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                    <ShieldCheck size={14} color="#10b981" />
+                <div style={{ background: '#F1F2F6', padding: '0.75rem', borderRadius: '0.375rem', border: '1px solid #F1F2F6' }}>
+                  <div style={{ fontSize: '0.75rem', color: '#5B6472', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                    <ShieldCheck size={14} color="#2563EB" />
                     <strong>Cryptographic Patch Binding (SHA-256):</strong>
                   </div>
-                  <div className="font-mono" style={{ fontSize: '0.75rem', color: '#f8fafc', wordBreak: 'break-all', marginTop: '0.25rem' }}>
+                  <div className="font-mono" style={{ fontSize: '0.75rem', color: '#111827', wordBreak: 'break-all', marginTop: '0.25rem' }}>
                     {selectedApproval.patch_hash}
                   </div>
                 </div>
 
                 {/* Verification Run & Evidence Link */}
-                <div style={{ background: '#090d16', padding: '0.75rem', borderRadius: '0.375rem', border: '1px solid #1e293b' }}>
-                  <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Verification Run & Evidence:</div>
+                <div style={{ background: '#F1F2F6', padding: '0.75rem', borderRadius: '0.375rem', border: '1px solid #F1F2F6' }}>
+                  <div style={{ fontSize: '0.75rem', color: '#5B6472' }}>Verification Run & Evidence:</div>
                   <div style={{ fontSize: '0.8rem', marginTop: '0.25rem', display: 'flex', gap: '1rem' }}>
-                    <span>Run ID: <code style={{ color: '#38bdf8' }}>{selectedApproval.verification_run_id}</code></span>
-                    <span>Report ID: <code style={{ color: '#a855f7' }}>{selectedApproval.verification_report_id}</code></span>
+                    <span>Run ID: <code style={{ color: '#2563EB' }}>{selectedApproval.verification_run_id}</code></span>
+                    <span>Report ID: <code style={{ color: '#2563EB' }}>{selectedApproval.verification_report_id}</code></span>
                   </div>
                 </div>
 
                 {/* Approver Details */}
                 {selectedApproval.approver_identity && (
-                  <div style={{ padding: '0.75rem', background: '#064e3b', border: '1px solid #059669', borderRadius: '0.375rem', color: '#a7f3d0', fontSize: '0.8rem' }}>
+                  <div style={{ padding: '0.75rem', background: '#EEF4FF', border: '1px solid #1D4ED8', borderRadius: '0.375rem', color: '#1D4ED8', fontSize: '0.8rem' }}>
                     <strong>Authorized by:</strong> {selectedApproval.approver_identity} at {new Date(selectedApproval.approved_at || '').toLocaleString()}
                     {selectedApproval.expires_at && <span> (valid until {new Date(selectedApproval.expires_at).toLocaleString()})</span>}
                   </div>
@@ -261,13 +261,13 @@ export const PublicationReviewPage: React.FC = () => {
 
                 {/* Invalidation Reason */}
                 {selectedApproval.invalidation_reason && (
-                  <div style={{ padding: '0.75rem', background: '#450a0a', border: '1px solid #991b1b', borderRadius: '0.375rem', color: '#fca5a5', fontSize: '0.8rem' }}>
+                  <div style={{ padding: '0.75rem', background: '#F1F2F6', border: '1px solid #111827', borderRadius: '0.375rem', color: '#374151', fontSize: '0.8rem' }}>
                     <strong>Invalidation Reason:</strong> {selectedApproval.invalidation_reason}
                   </div>
                 )}
 
                 {/* Action Buttons */}
-                <div style={{ borderTop: '1px solid #334155', paddingTop: '1rem', marginTop: '0.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ borderTop: '1px solid #E5E7EB', paddingTop: '1rem', marginTop: '0.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   {selectedApproval.status === 'AWAITING_APPROVAL' && (
                     <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', width: '100%' }}>
                       <input
@@ -275,12 +275,12 @@ export const PublicationReviewPage: React.FC = () => {
                         value={approverName}
                         onChange={(e) => setApproverName(e.target.value)}
                         placeholder="Approver identity"
-                        style={{ padding: '0.5rem', background: '#090d16', border: '1px solid #334155', color: '#f8fafc', borderRadius: '0.375rem', fontSize: '0.8rem' }}
+                        style={{ padding: '0.5rem', background: '#F1F2F6', border: '1px solid #E5E7EB', color: '#111827', borderRadius: '0.375rem', fontSize: '0.8rem' }}
                       />
                       <button
                         onClick={handleApprove}
                         disabled={actionLoading}
-                        style={{ padding: '0.5rem 1rem', background: '#10b981', color: '#090d16', border: 'none', borderRadius: '0.375rem', fontWeight: 600, cursor: 'pointer' }}
+                        style={{ padding: '0.5rem 1rem', background: '#2563EB', color: '#F1F2F6', border: 'none', borderRadius: '0.375rem', fontWeight: 600, cursor: 'pointer' }}
                       >
                         <UserCheck size={14} style={{ display: 'inline', marginRight: 4 }} /> Grant Human Approval
                       </button>
@@ -292,14 +292,14 @@ export const PublicationReviewPage: React.FC = () => {
                       <button
                         onClick={handlePublish}
                         disabled={actionLoading}
-                        style={{ padding: '0.6rem 1.25rem', background: '#38bdf8', color: '#090d16', border: 'none', borderRadius: '0.375rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
+                        style={{ padding: '0.6rem 1.25rem', background: '#2563EB', color: '#F1F2F6', border: 'none', borderRadius: '0.375rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
                       >
                         <Send size={15} /> Publish Pull Request to GitHub
                       </button>
                       <button
                         onClick={handleRevoke}
                         disabled={actionLoading}
-                        style={{ padding: '0.6rem 1rem', background: '#dc2626', color: '#f8fafc', border: 'none', borderRadius: '0.375rem', fontWeight: 600, cursor: 'pointer' }}
+                        style={{ padding: '0.6rem 1rem', background: '#111827', color: '#111827', border: 'none', borderRadius: '0.375rem', fontWeight: 600, cursor: 'pointer' }}
                       >
                         Revoke Approval
                       </button>
@@ -307,7 +307,7 @@ export const PublicationReviewPage: React.FC = () => {
                   )}
 
                   {selectedApproval.status === 'PR_CREATED' && (
-                    <div style={{ color: '#a855f7', fontSize: '0.85rem', fontWeight: 600 }}>
+                    <div style={{ color: '#2563EB', fontSize: '0.85rem', fontWeight: 600 }}>
                       ✓ Pull Request has been created on GitHub.
                     </div>
                   )}
@@ -315,7 +315,7 @@ export const PublicationReviewPage: React.FC = () => {
               </div>
             </div>
           ) : (
-            <div style={{ padding: '3rem', textAlign: 'center', color: '#64748b' }}>
+            <div style={{ padding: '3rem', textAlign: 'center', color: '#6B7280' }}>
               Select an approval request to inspect its binding metadata and authorize publication.
             </div>
           )}
@@ -324,18 +324,18 @@ export const PublicationReviewPage: React.FC = () => {
 
       {/* Published Pull Requests History Table */}
       <div className="card" style={{ padding: 0 }}>
-        <div style={{ padding: '0.85rem 1.25rem', borderBottom: '1px solid #334155', backgroundColor: '#0f172a', fontWeight: 600, fontSize: '0.9rem' }}>
+        <div style={{ padding: '0.85rem 1.25rem', borderBottom: '1px solid #E5E7EB', backgroundColor: '#FFFFFF', fontWeight: 600, fontSize: '0.9rem' }}>
           Published Pull Requests ({publishedPRs.length})
         </div>
         {publishedPRs.length === 0 ? (
-          <div style={{ padding: '2rem', textAlign: 'center', color: '#64748b' }}>
+          <div style={{ padding: '2rem', textAlign: 'center', color: '#6B7280' }}>
             No published pull requests recorded yet.
           </div>
         ) : (
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.8rem' }}>
               <thead>
-                <tr style={{ borderBottom: '1px solid #334155', color: '#94a3b8' }}>
+                <tr style={{ borderBottom: '1px solid #E5E7EB', color: '#5B6472' }}>
                   <th style={{ padding: '0.75rem 1rem' }}>PR #</th>
                   <th style={{ padding: '0.75rem 1rem' }}>Title</th>
                   <th style={{ padding: '0.75rem 1rem' }}>Branch Pair</th>
@@ -346,20 +346,20 @@ export const PublicationReviewPage: React.FC = () => {
               </thead>
               <tbody>
                 {publishedPRs.map((pr) => (
-                  <tr key={pr.id} style={{ borderBottom: '1px solid #1e293b' }}>
-                    <td style={{ padding: '0.75rem 1rem', fontWeight: 700, color: '#38bdf8' }}>
+                  <tr key={pr.id} style={{ borderBottom: '1px solid #F1F2F6' }}>
+                    <td style={{ padding: '0.75rem 1rem', fontWeight: 700, color: '#2563EB' }}>
                       #{pr.pr_number}
                     </td>
-                    <td style={{ padding: '0.75rem 1rem', color: '#f8fafc', fontWeight: 600 }}>
+                    <td style={{ padding: '0.75rem 1rem', color: '#111827', fontWeight: 600 }}>
                       {pr.title}
                     </td>
                     <td style={{ padding: '0.75rem 1rem' }}>
-                      <code style={{ color: '#a855f7' }}>{pr.head_branch}</code> → <code style={{ color: '#94a3b8' }}>{pr.base_branch}</code>
+                      <code style={{ color: '#2563EB' }}>{pr.head_branch}</code> → <code style={{ color: '#5B6472' }}>{pr.base_branch}</code>
                     </td>
                     <td style={{ padding: '0.75rem 1rem' }}>
                       <code className="font-mono">{pr.head_sha.slice(0, 10)}</code>
                     </td>
-                    <td style={{ padding: '0.75rem 1rem', color: '#64748b' }}>
+                    <td style={{ padding: '0.75rem 1rem', color: '#6B7280' }}>
                       {new Date(pr.created_at).toLocaleString()}
                     </td>
                     <td style={{ padding: '0.75rem 1rem' }}>
@@ -367,7 +367,7 @@ export const PublicationReviewPage: React.FC = () => {
                         href={pr.html_url}
                         target="_blank"
                         rel="noreferrer"
-                        style={{ color: '#38bdf8', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.25rem' }}
+                        style={{ color: '#2563EB', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.25rem' }}
                       >
                         GitHub <ExternalLink size={12} />
                       </a>

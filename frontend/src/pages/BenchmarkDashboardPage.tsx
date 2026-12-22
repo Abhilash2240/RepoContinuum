@@ -69,7 +69,7 @@ export const BenchmarkDashboardPage: React.FC = () => {
           <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700 }}>
             Benchmark Evaluation Dashboard
           </h2>
-          <p style={{ margin: '0.25rem 0 0', fontSize: '0.85rem', color: '#94a3b8' }}>
+          <p style={{ margin: '0.25rem 0 0', fontSize: '0.85rem', color: '#5B6472' }}>
             Empirical evaluation of long-horizon repository maintenance reliability across controlled issue chains.
           </p>
         </div>
@@ -81,9 +81,9 @@ export const BenchmarkDashboardPage: React.FC = () => {
               alignItems: 'center',
               gap: '0.4rem',
               padding: '0.5rem 0.85rem',
-              background: '#1e293b',
-              color: '#f8fafc',
-              border: '1px solid #334155',
+              background: '#F1F2F6',
+              color: '#111827',
+              border: '1px solid #E5E7EB',
               borderRadius: '0.375rem',
               cursor: 'pointer',
             }}
@@ -98,8 +98,8 @@ export const BenchmarkDashboardPage: React.FC = () => {
               alignItems: 'center',
               gap: '0.4rem',
               padding: '0.5rem 1rem',
-              background: '#10b981',
-              color: '#090d16',
+              background: '#2563EB',
+              color: '#F1F2F6',
               border: 'none',
               borderRadius: '0.375rem',
               fontWeight: 700,
@@ -119,7 +119,7 @@ export const BenchmarkDashboardPage: React.FC = () => {
           border: '1px solid rgba(56, 189, 248, 0.25)',
           borderRadius: '0.5rem',
           fontSize: '0.85rem',
-          color: '#bae6fd',
+          color: '#DBEAFE',
           lineHeight: 1.5,
         }}
       >
@@ -131,7 +131,7 @@ export const BenchmarkDashboardPage: React.FC = () => {
       </div>
 
       {error && (
-        <div style={{ padding: '0.75rem 1rem', background: '#450a0a', border: '1px solid #991b1b', borderRadius: '0.5rem', color: '#fca5a5' }}>
+        <div style={{ padding: '0.75rem 1rem', background: '#F1F2F6', border: '1px solid #111827', borderRadius: '0.5rem', color: '#374151' }}>
           {error}
         </div>
       )}
@@ -141,52 +141,52 @@ export const BenchmarkDashboardPage: React.FC = () => {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1rem' }}>
           <div className="card">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 600 }}>Chain Completion Rate</span>
-              <TrendingUp size={18} color="#10b981" />
+              <span style={{ fontSize: '0.8rem', color: '#5B6472', fontWeight: 600 }}>Chain Completion Rate</span>
+              <TrendingUp size={18} color="#2563EB" />
             </div>
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, marginTop: '0.5rem', color: '#10b981' }}>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, marginTop: '0.5rem', color: '#2563EB' }}>
               {(bC.metrics.task_chain_completion_rate?.value * 100).toFixed(1)}%
             </div>
-            <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '0.25rem' }}>
+            <div style={{ fontSize: '0.75rem', color: '#6B7280', marginTop: '0.25rem' }}>
               {bC.completed_chains} of {bC.total_chains} chains passed
             </div>
           </div>
 
           <div className="card">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 600 }}>Obligation Regression Rate</span>
-              <ShieldCheck size={18} color="#38bdf8" />
+              <span style={{ fontSize: '0.8rem', color: '#5B6472', fontWeight: 600 }}>Obligation Regression Rate</span>
+              <ShieldCheck size={18} color="#2563EB" />
             </div>
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, marginTop: '0.5rem', color: '#38bdf8' }}>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, marginTop: '0.5rem', color: '#2563EB' }}>
               {(bC.metrics.regression_rate?.value * 100).toFixed(1)}%
             </div>
-            <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '0.25rem' }}>
+            <div style={{ fontSize: '0.75rem', color: '#6B7280', marginTop: '0.25rem' }}>
               Zero regressions (vs {(bA?.metrics.regression_rate?.value ? bA.metrics.regression_rate.value * 100 : 45.5).toFixed(1)}% isolated)
             </div>
           </div>
 
           <div className="card">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 600 }}>Test Selection Recall</span>
-              <CheckCircle2 size={18} color="#a855f7" />
+              <span style={{ fontSize: '0.8rem', color: '#5B6472', fontWeight: 600 }}>Test Selection Recall</span>
+              <CheckCircle2 size={18} color="#2563EB" />
             </div>
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, marginTop: '0.5rem', color: '#a855f7' }}>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, marginTop: '0.5rem', color: '#2563EB' }}>
               {(bC.metrics.test_selection_recall?.value * 100).toFixed(1)}%
             </div>
-            <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '0.25rem' }}>
+            <div style={{ fontSize: '0.75rem', color: '#6B7280', marginTop: '0.25rem' }}>
               Precision: {(bC.metrics.test_selection_precision?.value * 100).toFixed(1)}%
             </div>
           </div>
 
           <div className="card">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 600 }}>Cost per Success</span>
-              <Coins size={18} color="#f59e0b" />
+              <span style={{ fontSize: '0.8rem', color: '#5B6472', fontWeight: 600 }}>Cost per Success</span>
+              <Coins size={18} color="#5B6472" />
             </div>
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, marginTop: '0.5rem', color: '#f59e0b' }}>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, marginTop: '0.5rem', color: '#5B6472' }}>
               ${bC.metrics.cost_per_successful_task?.value.toFixed(4)}
             </div>
-            <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '0.25rem' }}>
+            <div style={{ fontSize: '0.75rem', color: '#6B7280', marginTop: '0.25rem' }}>
               Median latency: {bC.metrics.median_latency_seconds?.value}s
             </div>
           </div>
@@ -196,9 +196,9 @@ export const BenchmarkDashboardPage: React.FC = () => {
       {/* Main View: Comparative Table vs Markdown Report */}
       {activeView === 'metrics' ? (
         <div className="card" style={{ padding: 0 }}>
-          <div style={{ padding: '0.85rem 1.25rem', borderBottom: '1px solid #334155', backgroundColor: '#0f172a', fontWeight: 600, fontSize: '0.9rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ padding: '0.85rem 1.25rem', borderBottom: '1px solid #E5E7EB', backgroundColor: '#FFFFFF', fontWeight: 600, fontSize: '0.9rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span>Comparative Ablation Matrix (10 Controlled Chains · 22 Sequential Tasks)</span>
-            <span style={{ fontSize: '0.75rem', color: '#64748b' }}>
+            <span style={{ fontSize: '0.75rem', color: '#6B7280' }}>
               Corpus: {summary?.benchmark_id || 'controlled_corpus_v1'} · Seed: {summary?.seed}
             </span>
           </div>
@@ -206,11 +206,11 @@ export const BenchmarkDashboardPage: React.FC = () => {
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.85rem' }}>
               <thead>
-                <tr style={{ borderBottom: '1px solid #334155', color: '#94a3b8' }}>
+                <tr style={{ borderBottom: '1px solid #E5E7EB', color: '#5B6472' }}>
                   <th style={{ padding: '0.85rem 1.25rem' }}>Evaluation Metric</th>
                   <th style={{ padding: '0.85rem 1.25rem' }}>Baseline A: Isolated</th>
                   <th style={{ padding: '0.85rem 1.25rem' }}>Baseline B: Planning Only</th>
-                  <th style={{ padding: '0.85rem 1.25rem', color: '#10b981', fontWeight: 700 }}>
+                  <th style={{ padding: '0.85rem 1.25rem', color: '#2563EB', fontWeight: 700 }}>
                     Baseline C: RepoContinuum
                   </th>
                   <th style={{ padding: '0.85rem 1.25rem' }}>Unit / Interpretation</th>
@@ -248,16 +248,16 @@ export const BenchmarkDashboardPage: React.FC = () => {
                   };
 
                   return (
-                    <tr key={row.key} style={{ borderBottom: '1px solid #1e293b' }}>
-                      <td style={{ padding: '0.75rem 1.25rem', fontWeight: 600, color: '#f8fafc' }}>
+                    <tr key={row.key} style={{ borderBottom: '1px solid #F1F2F6' }}>
+                      <td style={{ padding: '0.75rem 1.25rem', fontWeight: 600, color: '#111827' }}>
                         {row.name}
                       </td>
-                      <td style={{ padding: '0.75rem 1.25rem', color: '#94a3b8' }}>{fmt(mA)}</td>
-                      <td style={{ padding: '0.75rem 1.25rem', color: '#94a3b8' }}>{fmt(mB)}</td>
-                      <td style={{ padding: '0.75rem 1.25rem', color: '#10b981', fontWeight: 700 }}>
+                      <td style={{ padding: '0.75rem 1.25rem', color: '#5B6472' }}>{fmt(mA)}</td>
+                      <td style={{ padding: '0.75rem 1.25rem', color: '#5B6472' }}>{fmt(mB)}</td>
+                      <td style={{ padding: '0.75rem 1.25rem', color: '#2563EB', fontWeight: 700 }}>
                         {fmt(mC)}
                       </td>
-                      <td style={{ padding: '0.75rem 1.25rem', color: '#64748b', fontSize: '0.75rem' }}>
+                      <td style={{ padding: '0.75rem 1.25rem', color: '#6B7280', fontSize: '0.75rem' }}>
                         {mC?.description || row.unit}
                       </td>
                     </tr>
@@ -269,7 +269,7 @@ export const BenchmarkDashboardPage: React.FC = () => {
         </div>
       ) : (
         <div className="card">
-          <div style={{ whiteSpace: 'pre-wrap', fontFamily: 'monospace', fontSize: '0.85rem', color: '#cbd5e1', lineHeight: '1.6' }}>
+          <div style={{ whiteSpace: 'pre-wrap', fontFamily: 'monospace', fontSize: '0.85rem', color: '#374151', lineHeight: '1.6' }}>
             {reportMarkdown || 'Loading markdown report...'}
           </div>
         </div>

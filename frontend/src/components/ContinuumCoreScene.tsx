@@ -20,22 +20,17 @@ class SceneErrorBoundary extends Component<
 }
 
 /**
- * High-poly liquid-obsidian & anodized-titanium continuum sculpture.
- * Lit exclusively with pure studio white softboxes and warm signal amber (#ff6b2b)
- * rim lightformers — matching the strict 3-color palette (#050507, #f4f4f6, #ff6b2b).
+ * Light-mode sculptural pearl-ceramic & brushed-silver continuum knot.
+ * Matches the Stitch DESIGN.md palette: layered whites (#FFFFFF / #F8F8FA / #F1F2F6),
+ * Deep Graphite Ink (#111827), and Crisp Royal Cobalt (#2563EB).
  */
 const ContinuumSculpture: React.FC = () => {
   const groupRef = useRef<THREE.Group>(null);
   const knotRef = useRef<THREE.Mesh>(null);
-  const innerRef = useRef<THREE.Mesh>(null);
   const ringRef = useRef<THREE.Mesh>(null);
 
   const knotGeo = useMemo(
-    () => new THREE.TorusKnotGeometry(1.16, 0.34, 240, 48, 2, 3),
-    []
-  );
-  const wireGeo = useMemo(
-    () => new THREE.TorusKnotGeometry(1.19, 0.345, 96, 14, 2, 3),
+    () => new THREE.TorusKnotGeometry(1.12, 0.34, 240, 48, 2, 3),
     []
   );
 
@@ -52,7 +47,7 @@ const ContinuumSculpture: React.FC = () => {
       );
       groupRef.current.rotation.x = THREE.MathUtils.lerp(
         groupRef.current.rotation.x,
-        -y * 0.24 + 0.12,
+        -y * 0.24 + 0.14,
         dt * 2.6
       );
     }
@@ -61,61 +56,46 @@ const ContinuumSculpture: React.FC = () => {
       knotRef.current.rotation.z = t * 0.06;
     }
 
-    if (innerRef.current) {
-      innerRef.current.rotation.z = t * 0.06;
-    }
-
     if (ringRef.current) {
       ringRef.current.rotation.z = -t * 0.1;
     }
   });
 
   return (
-    <Float speed={1.25} rotationIntensity={0.14} floatIntensity={0.28}>
+    <Float speed={1.2} rotationIntensity={0.12} floatIntensity={0.22}>
       <group ref={groupRef} scale={0.96}>
-        {/* Primary sculpted liquid-obsidian titanium torus knot */}
+        {/* Primary sculpted ceramic-pearl & silver torus knot */}
         <mesh ref={knotRef} geometry={knotGeo}>
           <meshPhysicalMaterial
-            color="#151518"
-            metalness={0.96}
-            roughness={0.13}
+            color="#f1f3f8"
+            metalness={0.28}
+            roughness={0.18}
             clearcoat={1}
-            clearcoatRoughness={0.04}
-            reflectivity={1}
-            envMapIntensity={2.1}
+            clearcoatRoughness={0.06}
+            reflectivity={0.9}
+            envMapIntensity={1.35}
           />
         </mesh>
 
-        {/* Ultra-fine amber contour wireframe gliding over the form */}
-        <mesh ref={innerRef} geometry={wireGeo}>
-          <meshBasicMaterial
-            color="#ff6b2b"
-            wireframe
-            transparent
-            opacity={0.08}
-            depthWrite={false}
-          />
-        </mesh>
-
-        {/* Razor-thin machined titanium horizon ring */}
+        {/* Precision graphite hairline ring */}
         <mesh ref={ringRef} rotation={[Math.PI / 2.15, 0.24, 0]}>
-          <torusGeometry args={[2.32, 0.009, 20, 180]} />
+          <torusGeometry args={[2.28, 0.011, 20, 180]} />
           <meshStandardMaterial
-            color="#f4f4f6"
-            metalness={1}
-            roughness={0.1}
-            envMapIntensity={1.8}
+            color="#111827"
+            metalness={0.85}
+            roughness={0.22}
           />
         </mesh>
 
-        {/* Subtle amber accent arc */}
-        <mesh rotation={[Math.PI / 2.15, 0.24, 0.4]}>
-          <torusGeometry args={[2.32, 0.014, 16, 80, Math.PI * 0.36]} />
+        {/* Single crisp Royal Cobalt accent arc */}
+        <mesh rotation={[Math.PI / 2.15, 0.24, 0.35]}>
+          <torusGeometry args={[2.28, 0.018, 16, 80, Math.PI * 0.42]} />
           <meshStandardMaterial
-            color="#ff6b2b"
-            emissive="#ff6b2b"
-            emissiveIntensity={2.2}
-            toneMapped={false}
+            color="#2563EB"
+            emissive="#2563EB"
+            emissiveIntensity={0.85}
+            roughness={0.15}
+            metalness={0.25}
           />
         </mesh>
       </group>
@@ -135,47 +115,44 @@ export const ContinuumCoreScene: React.FC = () => {
             antialias: true,
             alpha: true,
             toneMapping: THREE.ACESFilmicToneMapping,
-            toneMappingExposure: 1.15,
+            toneMappingExposure: 1.05,
             powerPreference: 'high-performance',
           }}
         >
-          <ambientLight intensity={0.22} color="#f4f4f6" />
-          <directionalLight position={[6, 5, 5]} intensity={2.6} color="#ffffff" />
-          <directionalLight position={[-6, -2, -3]} intensity={1.8} color="#ff6b2b" />
+          <ambientLight intensity={0.75} color="#ffffff" />
+          <directionalLight position={[6, 6, 5]} intensity={1.8} color="#ffffff" />
+          <directionalLight position={[-6, -2, 2]} intensity={1.4} color="#2563EB" />
+          <directionalLight position={[0, -4, -3]} intensity={0.8} color="#111827" />
 
-          <Environment resolution={512} frames={1}>
-            {/* Overhead pure white studio softbox */}
+          <Environment resolution={256} frames={1}>
             <Lightformer
               form="rect"
-              intensity={4.2}
-              color="#f4f4f6"
-              scale={[14, 4, 1]}
+              intensity={2.8}
+              color="#ffffff"
+              scale={[14, 5, 1]}
               position={[0, 7, 2]}
-              rotation={[Math.PI / 2.4, 0, 0]}
+              rotation={[Math.PI / 2.3, 0, 0]}
             />
-            {/* Key side strip */}
             <Lightformer
               form="rect"
-              intensity={3.0}
-              color="#f4f4f6"
-              scale={[2.5, 12, 1]}
-              position={[7, 1, 3]}
-              rotation={[0, -Math.PI / 2.5, 0]}
+              intensity={2.4}
+              color="#2563EB"
+              scale={[8, 2.5, 1]}
+              position={[-6, -1, 1]}
+              rotation={[0, Math.PI / 2.6, 0]}
             />
-            {/* Warm signal amber rim blade */}
             <Lightformer
               form="rect"
-              intensity={5.0}
-              color="#ff6b2b"
-              scale={[10, 2.2, 1]}
-              position={[-6, -1.5, -2]}
-              rotation={[0, Math.PI / 2.8, 0]}
+              intensity={1.6}
+              color="#E5E7EB"
+              scale={[10, 4, 1]}
+              position={[6, 1, 2]}
+              rotation={[0, -Math.PI / 2.6, 0]}
             />
-            {/* Subtle lower amber bounce */}
             <Lightformer
               form="ring"
-              intensity={2.4}
-              color="#ff6b2b"
+              intensity={1.2}
+              color="#111827"
               scale={6}
               position={[0, -5, -1]}
               rotation={[-Math.PI / 2, 0, 0]}

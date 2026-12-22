@@ -109,10 +109,10 @@ export const App: React.FC = () => {
               style={{
                 backgroundColor:
                   apiOnline === true
-                    ? '#38f2b8'
+                    ? '#f4f4f6'
                     : apiOnline === false
-                    ? '#64d2ff'
-                    : '#f59e0b',
+                    ? '#ff6b2b'
+                    : 'rgba(244, 244, 246, 0.45)',
               }}
             />
             <span>

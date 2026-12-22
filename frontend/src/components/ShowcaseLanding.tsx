@@ -144,11 +144,11 @@ export const ShowcaseLanding: React.FC<ShowcaseLandingProps> = ({
                 <div className="rc-kpi-label">Chain completion</div>
               </div>
               <div className="rc-kpi">
-                <div className="rc-kpi-value rc-mint font-mono">0.0%</div>
+                <div className="rc-kpi-value rc-accent font-mono">0.0%</div>
                 <div className="rc-kpi-label">Regressions</div>
               </div>
               <div className="rc-kpi">
-                <div className="rc-kpi-value rc-ice font-mono">100%</div>
+                <div className="rc-kpi-value rc-pearl font-mono">100%</div>
                 <div className="rc-kpi-label">Test recall</div>
               </div>
               <div className="rc-kpi">
@@ -229,7 +229,7 @@ export const ShowcaseLanding: React.FC<ShowcaseLandingProps> = ({
           <div className="rc-glass rc-dag-canvas">
             <div className="rc-dag-topbar font-mono">
               <span>
-                <GitBranch size={14} className="rc-ice" /> {activeChain.id}
+                <GitBranch size={14} className="rc-accent" /> {activeChain.id}
               </span>
               <span>base {activeChain.baseSha}</span>
             </div>
@@ -268,14 +268,10 @@ export const ShowcaseLanding: React.FC<ShowcaseLandingProps> = ({
 
           <aside className="rc-glass rc-inspector">
             <div className="rc-panel-header">
-              <span className="font-mono rc-ice">{selectedNode.label}</span>
+              <span className="font-mono rc-accent">{selectedNode.label}</span>
               <span
                 className={`rc-chip rc-chip-${
-                  selectedNode.status === 'verified'
-                    ? 'mint'
-                    : selectedNode.status === 'repaired'
-                    ? 'indigo'
-                    : 'ice'
+                  selectedNode.status === 'verified' ? 'pearl' : 'accent'
                 } font-mono`}
               >
                 {selectedNode.status}
@@ -289,7 +285,7 @@ export const ShowcaseLanding: React.FC<ShowcaseLandingProps> = ({
               <ul className="rc-obligation-list">
                 {selectedNode.obligations.map((obl) => (
                   <li key={obl}>
-                    <ShieldCheck size={14} className="rc-mint" />
+                    <ShieldCheck size={14} className="rc-accent" />
                     <span>{obl}</span>
                   </li>
                 ))}
@@ -418,7 +414,7 @@ export const ShowcaseLanding: React.FC<ShowcaseLandingProps> = ({
                 <div className="rc-telemetry-vals font-mono">
                   <span className="rc-muted">A {item.a}</span>
                   <span className="rc-muted">B {item.b}</span>
-                  <span className="rc-ice">C {item.c}</span>
+                  <span className="rc-accent">C {item.c}</span>
                 </div>
               </div>
             ))}
@@ -446,8 +442,8 @@ export const ShowcaseLanding: React.FC<ShowcaseLandingProps> = ({
               <span>target: main</span>
             </div>
             <div className="rc-diff-badges">
-              <span className="rc-chip rc-chip-mint">pytest: 4/4 pass</span>
-              <span className="rc-chip rc-chip-mint">0 regressions</span>
+              <span className="rc-chip rc-chip-pearl">pytest: 4/4 pass</span>
+              <span className="rc-chip rc-chip-accent">0 regressions</span>
             </div>
           </div>
 
@@ -474,14 +470,14 @@ export const ShowcaseLanding: React.FC<ShowcaseLandingProps> = ({
             <div className="rc-gate-status">
               {gateApproved ? (
                 <>
-                  <CheckCircle2 size={16} className="rc-mint" />
+                  <CheckCircle2 size={16} className="rc-accent" />
                   <span>
                     Approval recorded — PR creation unlocked (merge & force-push remain disabled).
                   </span>
                 </>
               ) : (
                 <>
-                  <Lock size={16} className="rc-ice" />
+                  <Lock size={16} className="rc-pearl" />
                   <span>
                     Awaiting human sign-off. Editing this diff automatically invalidates approval.
                   </span>
@@ -524,7 +520,7 @@ export const ShowcaseLanding: React.FC<ShowcaseLandingProps> = ({
             <article key={ms.id} className="rc-glass rc-bento-card">
               <div className="rc-bento-top">
                 <span className="rc-bento-id font-mono">{ms.id}</span>
-                <span className="rc-chip rc-chip-slate font-mono">{ms.tag}</span>
+                <span className="rc-chip rc-chip-subtle font-mono">{ms.tag}</span>
               </div>
               <h3 className="rc-bento-title">{ms.title}</h3>
               <p className="rc-bento-summary">{ms.summary}</p>
@@ -538,7 +534,7 @@ export const ShowcaseLanding: React.FC<ShowcaseLandingProps> = ({
         <div className="rc-glass rc-cta-card">
           <div>
             <div className="rc-cta-kicker">
-              <Zap size={15} className="rc-ice" /> Explore all 9 console views
+              <Zap size={15} className="rc-accent" /> Explore all 9 console views
             </div>
             <h2 className="rc-cta-title">Launch the Interactive Console</h2>
             <p className="rc-cta-desc">

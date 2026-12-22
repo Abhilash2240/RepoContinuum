@@ -55,8 +55,8 @@ export const Navigation: React.FC<NavigationProps> = ({
                 width: 6,
                 height: 6,
                 borderRadius: '50%',
-                backgroundColor: '#38f2b8',
-                boxShadow: '0 0 8px #38f2b8',
+                backgroundColor: '#ff6b2b',
+                boxShadow: '0 0 8px #ff6b2b',
               }}
             />
           )}

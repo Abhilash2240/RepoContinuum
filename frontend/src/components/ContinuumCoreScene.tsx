@@ -1,6 +1,6 @@
 import React, { Component, ReactNode, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Environment, Float, Lightformer, Sparkles } from '@react-three/drei';
+import { Environment, Float, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
 
 class SceneErrorBoundary extends Component<
@@ -19,149 +19,105 @@ class SceneErrorBoundary extends Component<
   }
 }
 
-const STAGE_NODES = [
-  { angle: 0, radius: 2.35, y: 0.25, color: '#64d2ff' },
-  { angle: Math.PI / 3, radius: 2.35, y: -0.25, color: '#8b78ff' },
-  { angle: (2 * Math.PI) / 3, radius: 2.35, y: 0.35, color: '#38f2b8' },
-  { angle: Math.PI, radius: 2.35, y: -0.2, color: '#64d2ff' },
-  { angle: (4 * Math.PI) / 3, radius: 2.35, y: 0.28, color: '#8b78ff' },
-  { angle: (5 * Math.PI) / 3, radius: 2.35, y: -0.32, color: '#38f2b8' },
-];
-
-const ContinuumAssembly: React.FC = () => {
-  const rootRef = useRef<THREE.Group>(null);
+/**
+ * High-poly liquid-obsidian & anodized-titanium continuum sculpture.
+ * Lit exclusively with pure studio white softboxes and warm signal amber (#ff6b2b)
+ * rim lightformers — matching the strict 3-color palette (#050507, #f4f4f6, #ff6b2b).
+ */
+const ContinuumSculpture: React.FC = () => {
+  const groupRef = useRef<THREE.Group>(null);
+  const knotRef = useRef<THREE.Mesh>(null);
   const innerRef = useRef<THREE.Mesh>(null);
-  const ringARef = useRef<THREE.Mesh>(null);
-  const ringBRef = useRef<THREE.Mesh>(null);
-  const nodesRef = useRef<THREE.Group>(null);
+  const ringRef = useRef<THREE.Mesh>(null);
 
-  const wireGeo = useMemo(() => new THREE.IcosahedronGeometry(0.92, 1), []);
-  const coreGeo = useMemo(() => new THREE.IcosahedronGeometry(1.32, 0), []);
+  const knotGeo = useMemo(
+    () => new THREE.TorusKnotGeometry(1.16, 0.34, 240, 48, 2, 3),
+    []
+  );
+  const wireGeo = useMemo(
+    () => new THREE.TorusKnotGeometry(1.19, 0.345, 96, 14, 2, 3),
+    []
+  );
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
     const { x, y } = state.pointer;
+    const t = state.clock.elapsedTime;
 
-    if (rootRef.current) {
-      rootRef.current.rotation.y = THREE.MathUtils.lerp(
-        rootRef.current.rotation.y,
-        x * 0.45 + state.clock.elapsedTime * 0.14,
-        dt * 3
+    if (groupRef.current) {
+      groupRef.current.rotation.y = THREE.MathUtils.lerp(
+        groupRef.current.rotation.y,
+        x * 0.42 + t * 0.16,
+        dt * 2.6
       );
-      rootRef.current.rotation.x = THREE.MathUtils.lerp(
-        rootRef.current.rotation.x,
-        -y * 0.28 + 0.18,
-        dt * 3
+      groupRef.current.rotation.x = THREE.MathUtils.lerp(
+        groupRef.current.rotation.x,
+        -y * 0.24 + 0.12,
+        dt * 2.6
       );
+    }
+
+    if (knotRef.current) {
+      knotRef.current.rotation.z = t * 0.06;
     }
 
     if (innerRef.current) {
-      innerRef.current.rotation.y -= dt * 0.42;
-      innerRef.current.rotation.z += dt * 0.22;
+      innerRef.current.rotation.z = t * 0.06;
     }
 
-    if (ringARef.current) {
-      ringARef.current.rotation.z += dt * 0.22;
-    }
-
-    if (ringBRef.current) {
-      ringBRef.current.rotation.z -= dt * 0.16;
-    }
-
-    if (nodesRef.current) {
-      nodesRef.current.rotation.y += dt * 0.24;
+    if (ringRef.current) {
+      ringRef.current.rotation.z = -t * 0.1;
     }
   });
 
   return (
-    <Float speed={1.6} rotationIntensity={0.22} floatIntensity={0.45}>
-      <group ref={rootRef} scale={1.08}>
-        {/* Frosted liquid-glass outer crystal */}
-        <mesh geometry={coreGeo}>
+    <Float speed={1.25} rotationIntensity={0.14} floatIntensity={0.28}>
+      <group ref={groupRef} scale={0.96}>
+        {/* Primary sculpted liquid-obsidian titanium torus knot */}
+        <mesh ref={knotRef} geometry={knotGeo}>
           <meshPhysicalMaterial
-            color="#a6dcff"
-            metalness={0.08}
-            roughness={0.06}
-            transmission={0.92}
-            thickness={1.6}
-            ior={1.52}
+            color="#151518"
+            metalness={0.96}
+            roughness={0.13}
             clearcoat={1}
-            clearcoatRoughness={0.05}
-            envMapIntensity={1.6}
-            attenuationColor="#3a6bff"
-            attenuationDistance={2.2}
+            clearcoatRoughness={0.04}
+            reflectivity={1}
+            envMapIntensity={2.1}
           />
         </mesh>
 
-        {/* Inner glowing lattice */}
+        {/* Ultra-fine amber contour wireframe gliding over the form */}
         <mesh ref={innerRef} geometry={wireGeo}>
-          <meshStandardMaterial
-            color="#64d2ff"
-            emissive="#4cc9f0"
-            emissiveIntensity={1.35}
+          <meshBasicMaterial
+            color="#ff6b2b"
             wireframe
-            roughness={0.2}
-            metalness={0.8}
+            transparent
+            opacity={0.08}
+            depthWrite={false}
           />
         </mesh>
 
-        {/* Precision titanium orbital rings */}
-        <mesh ref={ringARef} rotation={[Math.PI / 2.25, 0.28, 0]}>
-          <torusGeometry args={[2.35, 0.018, 24, 128]} />
+        {/* Razor-thin machined titanium horizon ring */}
+        <mesh ref={ringRef} rotation={[Math.PI / 2.15, 0.24, 0]}>
+          <torusGeometry args={[2.32, 0.009, 20, 180]} />
           <meshStandardMaterial
-            color="#c8dcff"
-            metalness={0.95}
-            roughness={0.14}
-            emissive="#4cc9f0"
-            emissiveIntensity={0.35}
+            color="#f4f4f6"
+            metalness={1}
+            roughness={0.1}
+            envMapIntensity={1.8}
           />
         </mesh>
 
-        <mesh ref={ringBRef} rotation={[Math.PI / 1.65, -0.58, 0.35]}>
-          <torusGeometry args={[1.9, 0.013, 24, 128]} />
+        {/* Subtle amber accent arc */}
+        <mesh rotation={[Math.PI / 2.15, 0.24, 0.4]}>
+          <torusGeometry args={[2.32, 0.014, 16, 80, Math.PI * 0.36]} />
           <meshStandardMaterial
-            color="#d8ccff"
-            metalness={0.95}
-            roughness={0.16}
-            emissive="#7b61ff"
-            emissiveIntensity={0.45}
+            color="#ff6b2b"
+            emissive="#ff6b2b"
+            emissiveIntensity={2.2}
+            toneMapped={false}
           />
         </mesh>
-
-        {/* Six orbiting DAG stage nodes */}
-        <group ref={nodesRef}>
-          {STAGE_NODES.map((node, i) => (
-            <group
-              key={i}
-              position={[
-                Math.cos(node.angle) * node.radius,
-                node.y,
-                Math.sin(node.angle) * node.radius,
-              ]}
-            >
-              <mesh>
-                <sphereGeometry args={[0.11, 24, 24]} />
-                <meshPhysicalMaterial
-                  color={node.color}
-                  emissive={node.color}
-                  emissiveIntensity={1.8}
-                  roughness={0.08}
-                  metalness={0.2}
-                  clearcoat={1}
-                />
-              </mesh>
-              <mesh>
-                <sphereGeometry args={[0.2, 16, 16]} />
-                <meshBasicMaterial
-                  color={node.color}
-                  transparent
-                  opacity={0.18}
-                  depthWrite={false}
-                />
-              </mesh>
-            </group>
-          ))}
-        </group>
       </group>
     </Float>
   );
@@ -170,54 +126,63 @@ const ContinuumAssembly: React.FC = () => {
 export const ContinuumCoreScene: React.FC = () => {
   return (
     <SceneErrorBoundary>
-      <div className="rc-3d-stage" aria-label="Interactive 3D RepoContinuum core">
+      <div className="rc-3d-stage" aria-label="Interactive 3D RepoContinuum sculpture">
+        <div className="rc-3d-backdrop-glow" aria-hidden="true" />
         <Canvas
           dpr={[1, 2]}
-          camera={{ position: [0, 0.35, 6.2], fov: 40 }}
-          gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+          camera={{ position: [0, 0.1, 6.2], fov: 36 }}
+          gl={{
+            antialias: true,
+            alpha: true,
+            toneMapping: THREE.ACESFilmicToneMapping,
+            toneMappingExposure: 1.15,
+            powerPreference: 'high-performance',
+          }}
         >
-          <ambientLight intensity={0.45} />
-          <directionalLight position={[6, 6, 5]} intensity={2.4} color="#dff2ff" />
-          <directionalLight position={[-6, -3, -4]} intensity={1.4} color="#7b61ff" />
-          <pointLight position={[0, 0, 2]} intensity={1.6} color="#4cc9f0" distance={8} />
+          <ambientLight intensity={0.22} color="#f4f4f6" />
+          <directionalLight position={[6, 5, 5]} intensity={2.6} color="#ffffff" />
+          <directionalLight position={[-6, -2, -3]} intensity={1.8} color="#ff6b2b" />
 
-          <Environment resolution={256} frames={1}>
+          <Environment resolution={512} frames={1}>
+            {/* Overhead pure white studio softbox */}
+            <Lightformer
+              form="rect"
+              intensity={4.2}
+              color="#f4f4f6"
+              scale={[14, 4, 1]}
+              position={[0, 7, 2]}
+              rotation={[Math.PI / 2.4, 0, 0]}
+            />
+            {/* Key side strip */}
+            <Lightformer
+              form="rect"
+              intensity={3.0}
+              color="#f4f4f6"
+              scale={[2.5, 12, 1]}
+              position={[7, 1, 3]}
+              rotation={[0, -Math.PI / 2.5, 0]}
+            />
+            {/* Warm signal amber rim blade */}
+            <Lightformer
+              form="rect"
+              intensity={5.0}
+              color="#ff6b2b"
+              scale={[10, 2.2, 1]}
+              position={[-6, -1.5, -2]}
+              rotation={[0, Math.PI / 2.8, 0]}
+            />
+            {/* Subtle lower amber bounce */}
             <Lightformer
               form="ring"
-              intensity={2.2}
-              color="#7ee0ff"
-              scale={8}
-              position={[0, 6, 0]}
-              rotation={[Math.PI / 2, 0, 0]}
-            />
-            <Lightformer
-              form="rect"
               intensity={2.4}
-              color="#a78bfa"
-              scale={[10, 3, 1]}
-              position={[-6, 2, -2]}
-              rotation={[0, Math.PI / 3, 0]}
-            />
-            <Lightformer
-              form="rect"
-              intensity={1.8}
-              color="#ffffff"
-              scale={[8, 2, 1]}
-              position={[6, -1, 4]}
-              rotation={[0, -Math.PI / 4, 0]}
+              color="#ff6b2b"
+              scale={6}
+              position={[0, -5, -1]}
+              rotation={[-Math.PI / 2, 0, 0]}
             />
           </Environment>
 
-          <ContinuumAssembly />
-
-          <Sparkles
-            count={65}
-            scale={[7.5, 5.2, 4]}
-            size={1.6}
-            speed={0.35}
-            opacity={0.45}
-            color="#9edcff"
-          />
+          <ContinuumSculpture />
         </Canvas>
       </div>
     </SceneErrorBoundary>

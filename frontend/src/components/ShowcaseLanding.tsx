@@ -105,7 +105,7 @@ export const ShowcaseLanding: React.FC<ShowcaseLandingProps> = ({
           <div className="rc-hero-copy">
             <div className="rc-status-line rc-hero-stagger">
               <span className="rc-pulse-dot" />
-              <span>Milestones 1–6 Complete · Fail-Closed Verified</span>
+              <span>Milestones 1–6 Complete · Sandbox Verified</span>
             </div>
 
             <h1 className="rc-hero-title rc-hero-stagger">

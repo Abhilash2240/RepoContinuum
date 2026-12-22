@@ -86,53 +86,53 @@ export const OverviewPage: React.FC<{ onNavigate: (tab: any) => void }> = ({ onN
         </div>
       )}
 
-      {/* Metrics Row */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
-        <div style={{ padding: '1.25rem', backgroundColor: '#F1F2F6', border: '1px solid #E5E7EB', borderRadius: '0.5rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', color: '#5B6472', fontSize: '0.85rem' }}>
+      {/* Metrics Row — 4 balanced glossy glass cards */}
+      <div className="rc-kpi-grid">
+        <div className="rc-gloss-card">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#586174', fontSize: '0.84rem', fontWeight: 500 }}>
             <span>Task Chains</span>
-            <GitFork size={18} color="#635BFF" />
+            <span className="rc-icon-badge"><GitFork size={16} color="#635BFF" /></span>
           </div>
-          <div style={{ fontSize: '1.75rem', fontWeight: 700, marginTop: '0.5rem' }}>{summary.total_chains}</div>
-          <div style={{ fontSize: '0.75rem', color: '#6B7280', marginTop: '0.25rem' }}>{summary.registered_repositories.length} registered repositories</div>
+          <div className="font-display" style={{ fontSize: '2rem', fontWeight: 700, marginTop: '0.65rem', color: '#0D1220', letterSpacing: '-0.03em' }}>{summary.total_chains}</div>
+          <div style={{ fontSize: '0.76rem', color: '#6B7280', marginTop: '0.28rem' }}>{summary.registered_repositories.length} registered repositories</div>
         </div>
 
-        <div style={{ padding: '1.25rem', backgroundColor: '#F1F2F6', border: '1px solid #E5E7EB', borderRadius: '0.5rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', color: '#5B6472', fontSize: '0.85rem' }}>
+        <div className="rc-gloss-card">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#586174', fontSize: '0.84rem', fontWeight: 500 }}>
             <span>Total Tasks</span>
-            <CheckCircle2 size={18} color="#635BFF" />
+            <span className="rc-icon-badge rc-icon-mint"><CheckCircle2 size={16} color="#00A38C" /></span>
           </div>
-          <div style={{ fontSize: '1.75rem', fontWeight: 700, marginTop: '0.5rem' }}>{summary.total_tasks}</div>
-          <div style={{ fontSize: '0.75rem', color: '#6B7280', marginTop: '0.25rem' }}>
+          <div className="font-display" style={{ fontSize: '2rem', fontWeight: 700, marginTop: '0.65rem', color: '#0D1220', letterSpacing: '-0.03em' }}>{summary.total_tasks}</div>
+          <div style={{ fontSize: '0.76rem', color: '#6B7280', marginTop: '0.28rem' }}>
             {summary.task_status_counts['COMPLETED'] || 0} completed · {summary.task_status_counts['BLOCKED'] || 0} blocked
           </div>
         </div>
 
-        <div style={{ padding: '1.25rem', backgroundColor: '#F1F2F6', border: '1px solid #E5E7EB', borderRadius: '0.5rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', color: '#5B6472', fontSize: '0.85rem' }}>
+        <div className="rc-gloss-card">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#586174', fontSize: '0.84rem', fontWeight: 500 }}>
             <span>Active Obligations</span>
-            <ShieldCheck size={18} color="#635BFF" />
+            <span className="rc-icon-badge"><ShieldCheck size={16} color="#635BFF" /></span>
           </div>
-          <div style={{ fontSize: '1.75rem', fontWeight: 700, marginTop: '0.5rem', color: '#635BFF' }}>{summary.active_obligations}</div>
-          <div style={{ fontSize: '0.75rem', color: '#6B7280', marginTop: '0.25rem' }}>
+          <div className="font-display" style={{ fontSize: '2rem', fontWeight: 700, marginTop: '0.65rem', color: '#635BFF', letterSpacing: '-0.03em' }}>{summary.active_obligations}</div>
+          <div style={{ fontSize: '0.76rem', color: '#6B7280', marginTop: '0.28rem' }}>
             {summary.superseded_obligations} superseded · {summary.withdrawn_obligations} withdrawn
           </div>
         </div>
 
-        <div style={{ padding: '1.25rem', backgroundColor: '#F1F2F6', border: '1px solid #E5E7EB', borderRadius: '0.5rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', color: '#5B6472', fontSize: '0.85rem' }}>
+        <div className="rc-gloss-card">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#586174', fontSize: '0.84rem', fontWeight: 500 }}>
             <span>Recent Agent Runs</span>
-            <Bot size={18} color="#635BFF" />
+            <span className="rc-icon-badge rc-icon-coral"><Bot size={16} color="#FF6B6B" /></span>
           </div>
-          <div style={{ fontSize: '1.75rem', fontWeight: 700, marginTop: '0.5rem' }}>{summary.recent_agent_runs_count}</div>
-          <div style={{ fontSize: '0.75rem', color: '#6B7280', marginTop: '0.25rem' }}>{summary.recent_verification_runs_count} verification runs</div>
+          <div className="font-display" style={{ fontSize: '2rem', fontWeight: 700, marginTop: '0.65rem', color: '#0D1220', letterSpacing: '-0.03em' }}>{summary.recent_agent_runs_count}</div>
+          <div style={{ fontSize: '0.76rem', color: '#6B7280', marginTop: '0.28rem' }}>{summary.recent_verification_runs_count} verification runs</div>
         </div>
       </div>
 
       {/* Two Column Layout: Task Status Breakdown + GitHub Sync Status */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '1.5rem' }}>
+      <div className="rc-two-col">
         {/* Task Status Breakdown */}
-        <div style={{ padding: '1.5rem', backgroundColor: '#F1F2F6', border: '1px solid #E5E7EB', borderRadius: '0.5rem' }}>
+        <div className="rc-gloss-card">
           <h3 style={{ margin: '0 0 1rem', fontSize: '1rem', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <span>Maintenance Task Lifecycle</span>
             <button onClick={() => onNavigate('task-chains')} style={{ background: 'none', border: 'none', color: '#635BFF', fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
@@ -165,7 +165,7 @@ export const OverviewPage: React.FC<{ onNavigate: (tab: any) => void }> = ({ onN
         </div>
 
         {/* GitHub Sync Status Card */}
-        <div style={{ padding: '1.5rem', backgroundColor: '#F1F2F6', border: '1px solid #E5E7EB', borderRadius: '0.5rem' }}>
+        <div className="rc-gloss-card">
           <h3 style={{ margin: '0 0 1rem', fontSize: '1rem', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <Github size={18} /> GitHub Read Integration

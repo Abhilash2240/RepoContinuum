@@ -73,7 +73,7 @@ export const AgentRunsPage: React.FC = () => {
                         Task: <span className="font-mono">{r.task_id}</span> · Tokens: {r.total_tokens} · Attempts: {r.attempt_number}/{r.max_repair_attempts}
                       </div>
                     </div>
-                    <ChevronRight size={18} color={isSelected ? '#2563EB' : '#6B7280'} />
+                    <ChevronRight size={18} color={isSelected ? '#635BFF' : '#6B7280'} />
                   </div>
                 );
               })}
@@ -104,7 +104,7 @@ export const AgentRunsPage: React.FC = () => {
                 </div>
                 <div>
                   <div style={{ fontSize: '0.75rem', color: '#5B6472' }}>Human Approval Gate</div>
-                  <div style={{ fontSize: '0.85rem', color: selectedRun.plan_approved_by ? '#2563EB' : '#5B6472', fontWeight: 600 }}>
+                  <div style={{ fontSize: '0.85rem', color: selectedRun.plan_approved_by ? '#635BFF' : '#5B6472', fontWeight: 600 }}>
                     {selectedRun.plan_approved_by ? `Approved by @${selectedRun.plan_approved_by}` : 'Pending Approval'}
                   </div>
                 </div>
@@ -113,7 +113,7 @@ export const AgentRunsPage: React.FC = () => {
               {/* Task Plan Steps if available */}
               {selectedRun.task_plan_json && (
                 <div>
-                  <div style={{ fontSize: '0.8rem', fontWeight: 600, color: '#2563EB', marginBottom: '0.35rem' }}>Structured Task Plan:</div>
+                  <div style={{ fontSize: '0.8rem', fontWeight: 600, color: '#635BFF', marginBottom: '0.35rem' }}>Structured Task Plan:</div>
                   <div style={{ backgroundColor: '#FFFFFF', padding: '0.6rem', borderRadius: '0.375rem', fontSize: '0.75rem', color: '#374151' }}>
                     <div style={{ fontWeight: 600, marginBottom: '0.25rem' }}>{selectedRun.task_plan_json.objective}</div>
                     <ol style={{ margin: 0, paddingLeft: '1.2rem' }}>
@@ -128,11 +128,11 @@ export const AgentRunsPage: React.FC = () => {
               {/* Associated Patch & Verification */}
               <div>
                 <div style={{ fontSize: '0.75rem', color: '#5B6472' }}>Associated Patch ID</div>
-                <div className="font-mono" style={{ fontSize: '0.8rem', color: '#2563EB' }}>{selectedRun.proposed_patch_id || 'None'}</div>
+                <div className="font-mono" style={{ fontSize: '0.8rem', color: '#635BFF' }}>{selectedRun.proposed_patch_id || 'None'}</div>
               </div>
               <div>
                 <div style={{ fontSize: '0.75rem', color: '#5B6472' }}>Verification Run ID</div>
-                <div className="font-mono" style={{ fontSize: '0.8rem', color: '#2563EB' }}>{selectedRun.verification_run_id || 'None'}</div>
+                <div className="font-mono" style={{ fontSize: '0.8rem', color: '#635BFF' }}>{selectedRun.verification_run_id || 'None'}</div>
               </div>
             </div>
           ) : (

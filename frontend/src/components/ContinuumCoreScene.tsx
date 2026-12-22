@@ -20,17 +20,18 @@ class SceneErrorBoundary extends Component<
 }
 
 /**
- * Light-mode sculptural pearl-ceramic & brushed-silver continuum knot.
- * Matches the Stitch DESIGN.md palette: layered whites (#FFFFFF / #F8F8FA / #F1F2F6),
- * Deep Graphite Ink (#111827), and Crisp Royal Cobalt (#2563EB).
+ * Iridescent pearl-glass continuum knot inside a luminous studio chamber.
+ * Catches electric iris (#635BFF), sunlit coral (#FF6B6B), and glacier mint (#00C2A8)
+ * reflections against a soft light porcelain stage.
  */
-const ContinuumSculpture: React.FC = () => {
+const IridescentSculpture: React.FC = () => {
   const groupRef = useRef<THREE.Group>(null);
   const knotRef = useRef<THREE.Mesh>(null);
   const ringRef = useRef<THREE.Mesh>(null);
+  const ringBRef = useRef<THREE.Mesh>(null);
 
   const knotGeo = useMemo(
-    () => new THREE.TorusKnotGeometry(1.12, 0.34, 240, 48, 2, 3),
+    () => new THREE.TorusKnotGeometry(1.1, 0.36, 256, 56, 2, 3),
     []
   );
 
@@ -42,60 +43,70 @@ const ContinuumSculpture: React.FC = () => {
     if (groupRef.current) {
       groupRef.current.rotation.y = THREE.MathUtils.lerp(
         groupRef.current.rotation.y,
-        x * 0.42 + t * 0.16,
-        dt * 2.6
+        x * 0.45 + t * 0.18,
+        dt * 2.8
       );
       groupRef.current.rotation.x = THREE.MathUtils.lerp(
         groupRef.current.rotation.x,
-        -y * 0.24 + 0.14,
-        dt * 2.6
+        -y * 0.25 + 0.15,
+        dt * 2.8
       );
     }
 
     if (knotRef.current) {
-      knotRef.current.rotation.z = t * 0.06;
+      knotRef.current.rotation.z = t * 0.07;
     }
 
     if (ringRef.current) {
-      ringRef.current.rotation.z = -t * 0.1;
+      ringRef.current.rotation.z = -t * 0.12;
+    }
+
+    if (ringBRef.current) {
+      ringBRef.current.rotation.z = t * 0.08;
     }
   });
 
   return (
-    <Float speed={1.2} rotationIntensity={0.12} floatIntensity={0.22}>
-      <group ref={groupRef} scale={0.96}>
-        {/* Primary sculpted ceramic-pearl & silver torus knot */}
+    <Float speed={1.35} rotationIntensity={0.14} floatIntensity={0.28}>
+      <group ref={groupRef} scale={0.98}>
+        {/* Primary iridescent pearl-glass sculpture */}
         <mesh ref={knotRef} geometry={knotGeo}>
           <meshPhysicalMaterial
-            color="#f1f3f8"
-            metalness={0.28}
-            roughness={0.18}
+            color="#ffffff"
+            metalness={0.12}
+            roughness={0.08}
+            transmission={0.62}
+            thickness={1.4}
+            ior={1.48}
+            iridescence={1}
+            iridescenceIOR={1.35}
+            iridescenceThicknessRange={[180, 620]}
             clearcoat={1}
-            clearcoatRoughness={0.06}
-            reflectivity={0.9}
-            envMapIntensity={1.35}
+            clearcoatRoughness={0.04}
+            envMapIntensity={1.6}
           />
         </mesh>
 
-        {/* Precision graphite hairline ring */}
-        <mesh ref={ringRef} rotation={[Math.PI / 2.15, 0.24, 0]}>
-          <torusGeometry args={[2.28, 0.011, 20, 180]} />
+        {/* Fine iridescent satin rings */}
+        <mesh ref={ringRef} rotation={[Math.PI / 2.2, 0.26, 0]}>
+          <torusGeometry args={[2.24, 0.015, 24, 180]} />
           <meshStandardMaterial
-            color="#111827"
-            metalness={0.85}
+            color="#635BFF"
+            emissive="#635BFF"
+            emissiveIntensity={0.45}
+            metalness={0.5}
+            roughness={0.2}
+          />
+        </mesh>
+
+        <mesh ref={ringBRef} rotation={[Math.PI / 1.7, -0.45, 0.2]}>
+          <torusGeometry args={[1.95, 0.011, 20, 160, Math.PI * 1.1]} />
+          <meshStandardMaterial
+            color="#FF6B6B"
+            emissive="#FF6B6B"
+            emissiveIntensity={0.45}
+            metalness={0.4}
             roughness={0.22}
-          />
-        </mesh>
-
-        {/* Single crisp Royal Cobalt accent arc */}
-        <mesh rotation={[Math.PI / 2.15, 0.24, 0.35]}>
-          <torusGeometry args={[2.28, 0.018, 16, 80, Math.PI * 0.42]} />
-          <meshStandardMaterial
-            color="#2563EB"
-            emissive="#2563EB"
-            emissiveIntensity={0.85}
-            roughness={0.15}
-            metalness={0.25}
           />
         </mesh>
       </group>
@@ -115,19 +126,20 @@ export const ContinuumCoreScene: React.FC = () => {
             antialias: true,
             alpha: true,
             toneMapping: THREE.ACESFilmicToneMapping,
-            toneMappingExposure: 1.05,
+            toneMappingExposure: 1.08,
             powerPreference: 'high-performance',
           }}
         >
-          <ambientLight intensity={0.75} color="#ffffff" />
-          <directionalLight position={[6, 6, 5]} intensity={1.8} color="#ffffff" />
-          <directionalLight position={[-6, -2, 2]} intensity={1.4} color="#2563EB" />
-          <directionalLight position={[0, -4, -3]} intensity={0.8} color="#111827" />
+          <ambientLight intensity={0.95} color="#ffffff" />
+          <directionalLight position={[6, 6, 5]} intensity={1.9} color="#ffffff" />
+          <directionalLight position={[-6, 1, 3]} intensity={1.6} color="#635BFF" />
+          <directionalLight position={[5, -3, 2]} intensity={1.4} color="#FF6B6B" />
+          <pointLight position={[0, -3, 2]} intensity={1.2} color="#00C2A8" distance={9} />
 
           <Environment resolution={256} frames={1}>
             <Lightformer
               form="rect"
-              intensity={2.8}
+              intensity={3.0}
               color="#ffffff"
               scale={[14, 5, 1]}
               position={[0, 7, 2]}
@@ -135,31 +147,31 @@ export const ContinuumCoreScene: React.FC = () => {
             />
             <Lightformer
               form="rect"
-              intensity={2.4}
-              color="#2563EB"
-              scale={[8, 2.5, 1]}
-              position={[-6, -1, 1]}
+              intensity={3.4}
+              color="#635BFF"
+              scale={[10, 4, 1]}
+              position={[-6, 2, 1]}
               rotation={[0, Math.PI / 2.6, 0]}
             />
             <Lightformer
               form="rect"
-              intensity={1.6}
-              color="#E5E7EB"
-              scale={[10, 4, 1]}
-              position={[6, 1, 2]}
+              intensity={3.2}
+              color="#FF6B6B"
+              scale={[10, 3.5, 1]}
+              position={[6, -1, 2]}
               rotation={[0, -Math.PI / 2.6, 0]}
             />
             <Lightformer
               form="ring"
-              intensity={1.2}
-              color="#111827"
-              scale={6}
-              position={[0, -5, -1]}
+              intensity={2.6}
+              color="#00C2A8"
+              scale={7}
+              position={[0, -5, 1]}
               rotation={[-Math.PI / 2, 0, 0]}
             />
           </Environment>
 
-          <ContinuumSculpture />
+          <IridescentSculpture />
         </Canvas>
       </div>
     </SceneErrorBoundary>

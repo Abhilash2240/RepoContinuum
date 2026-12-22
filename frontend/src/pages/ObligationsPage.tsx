@@ -65,7 +65,7 @@ export const ObligationsPage: React.FC = () => {
                   fontSize: '0.75rem',
                   borderRadius: '0.25rem',
                   border: 'none',
-                  backgroundColor: filter === f ? '#2563EB' : 'transparent',
+                  backgroundColor: filter === f ? '#635BFF' : 'transparent',
                   color: filter === f ? '#F1F2F6' : '#5B6472',
                   fontWeight: 600,
                   cursor: 'pointer',
@@ -108,7 +108,7 @@ export const ObligationsPage: React.FC = () => {
                       backgroundColor: isActive ? 'rgba(56, 189, 248, 0.03)' : 'transparent',
                     }}
                   >
-                    <td className="font-mono" style={{ padding: '0.75rem 1rem', fontSize: '0.8rem', color: isActive ? '#2563EB' : '#5B6472' }}>
+                    <td className="font-mono" style={{ padding: '0.75rem 1rem', fontSize: '0.8rem', color: isActive ? '#635BFF' : '#5B6472' }}>
                       {ob.id}
                     </td>
                     <td style={{ padding: '0.75rem 1rem' }}>
@@ -124,7 +124,7 @@ export const ObligationsPage: React.FC = () => {
                         </div>
                       )}
                     </td>
-                    <td className="font-mono" style={{ padding: '0.75rem 1rem', fontSize: '0.8rem', color: '#2563EB' }}>
+                    <td className="font-mono" style={{ padding: '0.75rem 1rem', fontSize: '0.8rem', color: '#635BFF' }}>
                       {ob.verifier_ref || 'None configured'}
                     </td>
                     <td className="font-mono" style={{ padding: '0.75rem 1rem', fontSize: '0.8rem', color: '#6B7280' }}>

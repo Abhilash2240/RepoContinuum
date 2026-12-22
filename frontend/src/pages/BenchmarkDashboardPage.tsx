@@ -98,7 +98,7 @@ export const BenchmarkDashboardPage: React.FC = () => {
               alignItems: 'center',
               gap: '0.4rem',
               padding: '0.5rem 1rem',
-              background: '#2563EB',
+              background: '#635BFF',
               color: '#F1F2F6',
               border: 'none',
               borderRadius: '0.375rem',
@@ -142,9 +142,9 @@ export const BenchmarkDashboardPage: React.FC = () => {
           <div className="card">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{ fontSize: '0.8rem', color: '#5B6472', fontWeight: 600 }}>Chain Completion Rate</span>
-              <TrendingUp size={18} color="#2563EB" />
+              <TrendingUp size={18} color="#635BFF" />
             </div>
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, marginTop: '0.5rem', color: '#2563EB' }}>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, marginTop: '0.5rem', color: '#635BFF' }}>
               {(bC.metrics.task_chain_completion_rate?.value * 100).toFixed(1)}%
             </div>
             <div style={{ fontSize: '0.75rem', color: '#6B7280', marginTop: '0.25rem' }}>
@@ -155,9 +155,9 @@ export const BenchmarkDashboardPage: React.FC = () => {
           <div className="card">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{ fontSize: '0.8rem', color: '#5B6472', fontWeight: 600 }}>Obligation Regression Rate</span>
-              <ShieldCheck size={18} color="#2563EB" />
+              <ShieldCheck size={18} color="#635BFF" />
             </div>
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, marginTop: '0.5rem', color: '#2563EB' }}>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, marginTop: '0.5rem', color: '#635BFF' }}>
               {(bC.metrics.regression_rate?.value * 100).toFixed(1)}%
             </div>
             <div style={{ fontSize: '0.75rem', color: '#6B7280', marginTop: '0.25rem' }}>
@@ -168,9 +168,9 @@ export const BenchmarkDashboardPage: React.FC = () => {
           <div className="card">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{ fontSize: '0.8rem', color: '#5B6472', fontWeight: 600 }}>Test Selection Recall</span>
-              <CheckCircle2 size={18} color="#2563EB" />
+              <CheckCircle2 size={18} color="#635BFF" />
             </div>
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, marginTop: '0.5rem', color: '#2563EB' }}>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, marginTop: '0.5rem', color: '#635BFF' }}>
               {(bC.metrics.test_selection_recall?.value * 100).toFixed(1)}%
             </div>
             <div style={{ fontSize: '0.75rem', color: '#6B7280', marginTop: '0.25rem' }}>
@@ -210,7 +210,7 @@ export const BenchmarkDashboardPage: React.FC = () => {
                   <th style={{ padding: '0.85rem 1.25rem' }}>Evaluation Metric</th>
                   <th style={{ padding: '0.85rem 1.25rem' }}>Baseline A: Isolated</th>
                   <th style={{ padding: '0.85rem 1.25rem' }}>Baseline B: Planning Only</th>
-                  <th style={{ padding: '0.85rem 1.25rem', color: '#2563EB', fontWeight: 700 }}>
+                  <th style={{ padding: '0.85rem 1.25rem', color: '#635BFF', fontWeight: 700 }}>
                     Baseline C: RepoContinuum
                   </th>
                   <th style={{ padding: '0.85rem 1.25rem' }}>Unit / Interpretation</th>
@@ -254,7 +254,7 @@ export const BenchmarkDashboardPage: React.FC = () => {
                       </td>
                       <td style={{ padding: '0.75rem 1.25rem', color: '#5B6472' }}>{fmt(mA)}</td>
                       <td style={{ padding: '0.75rem 1.25rem', color: '#5B6472' }}>{fmt(mB)}</td>
-                      <td style={{ padding: '0.75rem 1.25rem', color: '#2563EB', fontWeight: 700 }}>
+                      <td style={{ padding: '0.75rem 1.25rem', color: '#635BFF', fontWeight: 700 }}>
                         {fmt(mC)}
                       </td>
                       <td style={{ padding: '0.75rem 1.25rem', color: '#6B7280', fontSize: '0.75rem' }}>

@@ -77,7 +77,7 @@ export const VerificationViewerPage: React.FC = () => {
                         {v.has_regressions && <span style={{ color: '#111827', marginLeft: '0.5rem' }}>⚠️ Regressions Detected</span>}
                       </div>
                     </div>
-                    <ChevronRight size={18} color={isSelected ? '#2563EB' : '#6B7280'} />
+                    <ChevronRight size={18} color={isSelected ? '#635BFF' : '#6B7280'} />
                   </div>
                 );
               })}

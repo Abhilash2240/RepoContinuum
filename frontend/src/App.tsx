@@ -65,6 +65,12 @@ export const App: React.FC = () => {
 
   return (
     <div className="rc-shell">
+      <div className="rc-aurora" aria-hidden="true">
+        <span className="rc-blob rc-blob-iris" />
+        <span className="rc-blob rc-blob-coral" />
+        <span className="rc-blob rc-blob-mint" />
+      </div>
+
       <header className="rc-header">
         <button
           type="button"
@@ -77,7 +83,7 @@ export const App: React.FC = () => {
           <span className="rc-brand-mark">RC</span>
           <span>
             <div className="rc-brand-name">RepoContinuum</div>
-            <div className="rc-brand-sub">Autonomous Maintenance Intelligence · M1–M6</div>
+            <div className="rc-brand-sub">Autonomous Maintenance · M1–M6</div>
           </span>
         </button>
 
@@ -109,19 +115,13 @@ export const App: React.FC = () => {
               style={{
                 backgroundColor:
                   apiOnline === true
-                    ? '#2563EB'
+                    ? '#00C2A8'
                     : apiOnline === false
-                    ? '#111827'
-                    : '#5B6472',
+                    ? '#635BFF'
+                    : '#FF6B6B',
               }}
             />
-            <span>
-              {apiOnline === true
-                ? 'Live API'
-                : apiOnline === false
-                ? 'Interactive Preview'
-                : 'Connecting'}
-            </span>
+            <span>{apiOnline === true ? 'Live API' : 'Live Demo'}</span>
           </div>
         </div>
       </header>
@@ -143,24 +143,7 @@ export const App: React.FC = () => {
             apiOnline={apiOnline}
           />
         ) : (
-          <div className="rc-console-body">
-            {apiOnline === false && (
-              <div className="rc-console-banner">
-                <span>
-                  Showing verified <strong>RepoContinuum preview data</strong>. Run{' '}
-                  <code className="font-mono">repocontinuum dashboard run</code> locally to
-                  stream your own repository state.
-                </span>
-                <button
-                  type="button"
-                  className="rc-btn rc-btn-ghost"
-                  style={{ padding: '0.42rem 0.9rem', fontSize: '0.78rem' }}
-                  onClick={() => setViewMode('showcase')}
-                >
-                  Back to 3D Deck
-                </button>
-              </div>
-            )}
+          <div key={activeTab} className="rc-console-body rc-tab-enter">
             {activeTab === 'overview' && <OverviewPage onNavigate={setActiveTab} />}
             {activeTab === 'repositories' && <RepositoriesPage />}
             {activeTab === 'task-chains' && <TaskChainsPage />}
@@ -175,7 +158,7 @@ export const App: React.FC = () => {
       </main>
 
       <footer className="rc-footer">
-        RepoContinuum · Local-first software maintenance intelligence · Zero-regression DAG verification & human-gated PR publishing
+        RepoContinuum · Repository-aware software maintenance · Zero-regression DAG verification &amp; human-gated PR publishing
       </footer>
     </div>
   );

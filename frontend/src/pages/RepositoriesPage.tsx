@@ -71,7 +71,7 @@ export const RepositoriesPage: React.FC = () => {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem' }}>
           <div style={{ padding: '1rem', backgroundColor: '#F1F2F6', border: '1px solid #E5E7EB', borderRadius: '0.5rem' }}>
             <div style={{ color: '#5B6472', fontSize: '0.8rem' }}>Commit SHA</div>
-            <div className="font-mono" style={{ fontSize: '0.9rem', color: '#2563EB', marginTop: '0.25rem' }}>
+            <div className="font-mono" style={{ fontSize: '0.9rem', color: '#635BFF', marginTop: '0.25rem' }}>
               {indexSnapshot.commit_sha ? indexSnapshot.commit_sha.slice(0, 10) : 'HEAD'}
             </div>
           </div>
@@ -119,7 +119,7 @@ export const RepositoriesPage: React.FC = () => {
         </div>
         <button
           type="submit"
-          style={{ padding: '0.6rem 1.25rem', backgroundColor: '#2563EB', color: '#F1F2F6', border: 'none', borderRadius: '0.375rem', fontWeight: 600, cursor: 'pointer' }}
+          style={{ padding: '0.6rem 1.25rem', backgroundColor: '#635BFF', color: '#F1F2F6', border: 'none', borderRadius: '0.375rem', fontWeight: 600, cursor: 'pointer' }}
         >
           Search
         </button>

@@ -86,7 +86,7 @@ export const GitHubExplorerPage: React.FC = () => {
       </div>
 
       {importNotice && (
-        <div style={{ padding: '0.75rem 1rem', backgroundColor: '#EEF4FF', border: '1px solid #2563EB', borderRadius: '0.375rem', color: '#2563EB', fontSize: '0.85rem' }}>
+        <div style={{ padding: '0.75rem 1rem', backgroundColor: '#F0EEFF', border: '1px solid #635BFF', borderRadius: '0.375rem', color: '#635BFF', fontSize: '0.85rem' }}>
           {importNotice}
         </div>
       )}
@@ -95,13 +95,13 @@ export const GitHubExplorerPage: React.FC = () => {
       <div style={{ display: 'flex', gap: '0.5rem', borderBottom: '1px solid #E5E7EB', paddingBottom: '0.5rem' }}>
         <button
           onClick={() => setTab('issues')}
-          style={{ padding: '0.4rem 0.8rem', background: tab === 'issues' ? '#2563EB' : 'transparent', color: tab === 'issues' ? '#F1F2F6' : '#5B6472', border: 'none', borderRadius: '0.25rem', fontWeight: 600, cursor: 'pointer' }}
+          style={{ padding: '0.4rem 0.8rem', background: tab === 'issues' ? '#635BFF' : 'transparent', color: tab === 'issues' ? '#F1F2F6' : '#5B6472', border: 'none', borderRadius: '0.25rem', fontWeight: 600, cursor: 'pointer' }}
         >
           Issues
         </button>
         <button
           onClick={() => setTab('pulls')}
-          style={{ padding: '0.4rem 0.8rem', background: tab === 'pulls' ? '#2563EB' : 'transparent', color: tab === 'pulls' ? '#F1F2F6' : '#5B6472', border: 'none', borderRadius: '0.25rem', fontWeight: 600, cursor: 'pointer' }}
+          style={{ padding: '0.4rem 0.8rem', background: tab === 'pulls' ? '#635BFF' : 'transparent', color: tab === 'pulls' ? '#F1F2F6' : '#5B6472', border: 'none', borderRadius: '0.25rem', fontWeight: 600, cursor: 'pointer' }}
         >
           Pull Requests
         </button>
@@ -130,7 +130,7 @@ export const GitHubExplorerPage: React.FC = () => {
               </div>
               <button
                 onClick={() => setImportingIssue(i)}
-                style={{ padding: '0.4rem 0.8rem', backgroundColor: '#EEF4FF', color: '#2563EB', border: '1px solid #2563EB', borderRadius: '0.375rem', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.35rem', whiteSpace: 'nowrap' }}
+                style={{ padding: '0.4rem 0.8rem', backgroundColor: '#F0EEFF', color: '#635BFF', border: '1px solid #635BFF', borderRadius: '0.375rem', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.35rem', whiteSpace: 'nowrap' }}
               >
                 <Download size={14} /> Import to Task
               </button>
@@ -185,7 +185,7 @@ export const GitHubExplorerPage: React.FC = () => {
               </button>
               <button
                 onClick={handleImport}
-                style={{ padding: '0.5rem 1rem', background: '#2563EB', color: '#F1F2F6', border: 'none', borderRadius: '0.375rem', fontWeight: 600, cursor: 'pointer' }}
+                style={{ padding: '0.5rem 1rem', background: '#635BFF', color: '#F1F2F6', border: 'none', borderRadius: '0.375rem', fontWeight: 600, cursor: 'pointer' }}
               >
                 Confirm Import
               </button>

@@ -94,7 +94,7 @@ export const TaskChainsPage: React.FC = () => {
                     style={{
                       padding: '1rem',
                       backgroundColor: isSelected ? 'rgba(56, 189, 248, 0.08)' : '#F1F2F6',
-                      border: isSelected ? '1px solid #2563EB' : '1px solid #E5E7EB',
+                      border: isSelected ? '1px solid #635BFF' : '1px solid #E5E7EB',
                       borderRadius: '0.5rem',
                       cursor: 'pointer',
                       transition: 'all 0.15s ease',
@@ -114,7 +114,7 @@ export const TaskChainsPage: React.FC = () => {
                           ID: {node.id}
                         </div>
                       </div>
-                      <ChevronRight size={18} color={isSelected ? '#2563EB' : '#6B7280'} />
+                      <ChevronRight size={18} color={isSelected ? '#635BFF' : '#6B7280'} />
                     </div>
 
                     {node.is_blocked && (
@@ -141,7 +141,7 @@ export const TaskChainsPage: React.FC = () => {
                 </div>
                 <div>
                   <div style={{ fontSize: '0.75rem', color: '#5B6472' }}>Task ID</div>
-                  <div className="font-mono" style={{ fontSize: '0.8rem', color: '#2563EB' }}>{selectedNode.id}</div>
+                  <div className="font-mono" style={{ fontSize: '0.8rem', color: '#635BFF' }}>{selectedNode.id}</div>
                 </div>
                 <div>
                   <div style={{ fontSize: '0.75rem', color: '#5B6472' }}>Status</div>

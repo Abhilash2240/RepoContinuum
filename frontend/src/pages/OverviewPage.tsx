@@ -61,10 +61,10 @@ export const OverviewPage: React.FC<{ onNavigate: (tab: any) => void }> = ({ onN
   }
 
   const statusColors: Record<string, string> = {
-    COMPLETED: '#635BFF',
-    VERIFICATION_PASSED: '#635BFF',
+    COMPLETED: '#00C2A8',
+    VERIFICATION_PASSED: '#00C2A8',
     IN_PROGRESS: '#635BFF',
-    READY: '#635BFF',
+    READY: '#FF6B6B',
     PLANNED: '#635BFF',
     CREATED: '#6B7280',
     BLOCKED: '#5B6472',
@@ -145,16 +145,17 @@ export const OverviewPage: React.FC<{ onNavigate: (tab: any) => void }> = ({ onN
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               {Object.entries(summary.task_status_counts).map(([st, cnt]) => {
-                const pct = Math.round((cnt / summary.total_tasks) * 100);
+                const rawPct = (cnt / summary.total_tasks) * 100;
+                const pctLabel = Number.isInteger(rawPct) ? `${rawPct}%` : `${rawPct.toFixed(1)}%`;
                 const color = statusColors[st] || '#5B6472';
                 return (
                   <div key={st}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', marginBottom: '0.25rem' }}>
-                      <span style={{ fontWeight: 500 }}>{st}</span>
-                      <span style={{ color: '#5B6472' }}>{cnt} ({pct}%)</span>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', marginBottom: '0.35rem' }}>
+                      <span style={{ fontWeight: 600, color: '#0D1220' }}>{st}</span>
+                      <span className="font-mono" style={{ color: '#586174', fontWeight: 500 }}>{cnt} ({pctLabel})</span>
                     </div>
-                    <div style={{ height: '6px', backgroundColor: '#FFFFFF', borderRadius: '3px', overflow: 'hidden' }}>
-                      <div style={{ width: `${pct}%`, height: '100%', backgroundColor: color }} />
+                    <div style={{ height: '7px', backgroundColor: '#EAECF4', borderRadius: '999px', overflow: 'hidden' }}>
+                      <div style={{ width: `${rawPct}%`, height: '100%', backgroundColor: color, borderRadius: '999px', transition: 'width 0.45s cubic-bezier(0.2, 0, 0, 1)' }} />
                     </div>
                   </div>
                 );

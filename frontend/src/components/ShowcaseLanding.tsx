@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
@@ -10,7 +10,6 @@ import {
   Lock,
   Play,
   RefreshCw,
-  Shield,
   ShieldCheck,
   Terminal,
   Zap,
@@ -24,8 +23,6 @@ import {
 } from '../data/benchmarkData';
 
 gsap.registerPlugin(ScrollTrigger);
-
-const ContinuumCoreScene = lazy(() => import('./ContinuumCoreScene'));
 
 interface ShowcaseLandingProps {
   onOpenConsole: () => void;
@@ -158,29 +155,56 @@ export const ShowcaseLanding: React.FC<ShowcaseLandingProps> = ({
             </div>
           </div>
 
-          {/* 3D Glass Core Stage */}
+          {/* Classy Live Execution Preview Card (replaces 3D knot) */}
           <div className="rc-3d-frame">
-            <div className="rc-glass rc-3d-shell">
-              <Suspense
-                fallback={
-                  <div className="rc-3d-loading">
-                    <span className="rc-pulse-dot" />
-                    <span>Initializing 3D Continuum Core…</span>
-                  </div>
-                }
-              >
-                <ContinuumCoreScene />
-              </Suspense>
+            <div className="rc-glass rc-preview-deck">
+              <div className="rc-preview-bar">
+                <div className="rc-preview-dots" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <span className="rc-preview-title font-mono">
+                  repocontinuum · chn-calc-001
+                </span>
+                <span className="rc-chip rc-chip-pearl">Verified</span>
+              </div>
 
-              <div className="rc-3d-hud font-mono">
+              <div className="rc-preview-rows">
+                {[
+                  { id: 't1-calc-decimal', label: 'Migrate currency math to Decimal', status: 'Verified', pct: 100, tone: 'mint' },
+                  { id: 't2-calc-rounding', label: 'Apply ROUND_HALF_EVEN policy', status: 'Repaired · 1', pct: 100, tone: 'iris' },
+                  { id: 'pub-gate-01', label: 'Cryptographic PR approval gate', status: 'Ready', pct: 100, tone: 'coral' },
+                ].map((row) => (
+                  <div key={row.id} className="rc-preview-row">
+                    <div className="rc-preview-row-top">
+                      <div>
+                        <div className="rc-preview-row-id font-mono">{row.id}</div>
+                        <div className="rc-preview-row-label">{row.label}</div>
+                      </div>
+                      <span className={`rc-status-tag rc-status-${row.tone}`}>
+                        {row.status}
+                      </span>
+                    </div>
+                    <div className="rc-preview-track">
+                      <div
+                        className={`rc-preview-fill rc-preview-fill-${row.tone}`}
+                        style={{ width: `${row.pct}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="rc-preview-footer font-mono">
                 <span>
-                  <Lock size={12} /> SHA-256 bound
+                  <Lock size={12} /> sha256: 8f9c2d41
                 </span>
                 <span>
-                  <Shield size={12} /> --network none
+                  <CheckCircle2 size={12} /> 36/36 obligations
                 </span>
                 <span>
-                  <GitPullRequest size={12} /> Zero auto-merge
+                  <GitPullRequest size={12} /> 0 auto-merge
                 </span>
               </div>
             </div>

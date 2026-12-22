@@ -2,6 +2,73 @@
 
 RepoContinuum is a local-first, repository-aware software maintenance assistant that manages multiple dependent tasks in a codebase with long-horizon state, dependency-aware planning, regression-aware verification, and strict human control.
 
+**Live Demo:** https://repocontinuum.vercel.app
+
+---
+
+## Quick Start: How to Use RepoContinuum
+
+### 1. Explore Online (No Install)
+Open **[repocontinuum.vercel.app](https://repocontinuum.vercel.app)**:
+- **Command Deck:** Explore the 6-stage pipeline, interactive DAG & Obligation Ledger, ablation benchmark results (Baselines A, B, and C), and cryptographic diff gate.
+- **Console:** Switch to **Console** to browse all 9 views (`Overview`, `Repositories`, `Task Chains`, `Obligations`, `Agent Runs`, `Verification`, `GitHub`, `PR Gate`, `Benchmarks`).
+
+### 2. Install Locally (Python 3.13+ & Git 2.30+)
+```bash
+git clone https://github.com/Abhilash2240/RepoContinuum.git
+cd RepoContinuum
+python -m pip install -e ".[dev]"
+# Optional: enable Google Gemini provider
+python -m pip install -e ".[gemini]"
+python -m alembic upgrade head
+```
+
+### 3. Configure an LLM Provider (`.env`)
+Pick one in `.env`:
+- **Offline / test mode (default):** `REPOCONTINUUM_LLM_PROVIDER=fake`
+- **Google Gemini:** `REPOCONTINUUM_LLM_PROVIDER=gemini` + `GEMINI_API_KEY=...`
+- **OpenRouter:** `AI_PROVIDER=openrouter` + `OPENROUTER_API_KEY=...`
+
+### 4. Index a Python Repository (Zero Code Execution)
+```bash
+repocontinuum repo index --path ./my-service --output snapshot.json
+repocontinuum repo report --snapshot snapshot.json
+```
+
+### 5. Create a Task Chain with Dependencies & Acceptance Rules
+```bash
+# Create a chain
+repocontinuum chain create --title "Refactor Auth" --repo "my-service"
+
+# Add tasks and obligations
+repocontinuum chain task-add --chain <chain_id> --title "Fix refresh token" --order 1 --criterion "Expired token returns 401"
+repocontinuum chain task-add --chain <chain_id> --title "Update session renewal" --order 2 --criterion "Uses new token logic"
+
+# Link dependency & validate DAG
+repocontinuum chain dep-add --chain <chain_id> --pred <task1_id> --succ <task2_id>
+repocontinuum chain validate --chain <chain_id>
+repocontinuum chain plan --chain <chain_id>
+```
+
+### 6. Run the Bounded Agent with Human Approval
+```bash
+repocontinuum agent analyze --task <task_id> --repo ./my-service
+repocontinuum agent plan --task <task_id> --run <run_id> --repo ./my-service
+repocontinuum agent approve-plan --task <task_id> --run <run_id> --approver "your-name"
+repocontinuum agent propose --task <task_id> --run <run_id> --repo ./my-service
+repocontinuum agent verify --task <task_id> --run <run_id> --repo ./my-service
+repocontinuum agent report --run <run_id>
+```
+- Patches run inside an isolated Docker sandbox (`--network none`, `--read-only`).
+- Earlier active obligations are re-verified automatically to catch regressions.
+- Nothing is merged or deployed without explicit human approval bound to the patch SHA-256 hash.
+
+### 7. Launch the Live Local Dashboard
+```bash
+repocontinuum dashboard run --host 127.0.0.1 --port 8000
+```
+Open **http://127.0.0.1:8000** to inspect your live repository state, DAGs, agent runs, verification evidence, and PR approval gate.
+
 ---
 
 ## Current Status: All Six Milestones Complete (Milestones 1–6)
